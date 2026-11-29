@@ -1,6 +1,6 @@
 # NV Core
 
-Website institucional em **Next.js 16.3.4, React 19 e TypeScript**, com App Router, GSAP/ScrollTrigger, Radix e SVGs próprios. Repositório: https://github.com/GabrielRossanesi/NVCorebr. A V1 publicada tem integração Vercel com main; esta rodada V2 permanece local, sem push ou deploy.
+Website institucional em **Next.js 16.3.4, React 19 e TypeScript**, com App Router, GSAP/ScrollTrigger, Radix e SVGs próprios. Repositório: https://github.com/GabrielRossanesi/NVCorebr. A publicação de produção usa a integração da Vercel com a branch `main`. A integração GTM está documentada em [docs/TRACKING.md](docs/TRACKING.md).
 
 ## Executar
 
@@ -69,7 +69,7 @@ Hub e Med têm `contentStatus: verified-code`, com funções verificadas por pes
 
 Pesquisa e proveniência: [Product Research](docs/PRODUCT-RESEARCH.md). Entrega e QA da V2: [V2 Delivery](docs/V2-DELIVERY.md).
 
-`lib/analytics.ts` emite eventos locais `nv:analytics`, sem SDK, cookies ou IDs fictícios. Conectar um provedor aprovado nessa camada. Nunca incluir dados do formulário nos eventos.
+`lib/analytics.ts` preserva os eventos locais `nv:analytics` e encaminha apenas eventos e parâmetros aprovados para o `dataLayer` do GTM-MNR39F27. Arquitetura, configuração de GA4/Ads, consentimento e validação estão em [docs/TRACKING.md](docs/TRACKING.md). Nunca incluir dados do formulário nos eventos.
 
 ## Movimento
 

@@ -355,19 +355,7 @@ export function Motion({ route }: { route: string }) {
           ScrollTrigger.refresh();
         }
       });
-      const cta = (event: MouseEvent) => {
-        const target = (event.target as Element).closest<HTMLAnchorElement>(
-          "a.button,a.text-link",
-        );
-        if (target)
-          track("cta_click", {
-            path,
-            target: target.getAttribute("href") ?? "",
-          });
-      };
-      main.addEventListener("click", cta);
       dispose = () => {
-        main.removeEventListener("click", cta);
         mm.revert();
         ScrollTrigger.clearScrollMemory("manual");
       };

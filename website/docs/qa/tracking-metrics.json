@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-29",
+  "buildId": "T2TIT03g9om9m0GnbN_u0",
+  "bundler": "webpack",
+  "gtm": {
+    "container": "GTM-MNR39F27",
+    "status": 200,
+    "decodedBytes": 470960
+  },
+  "ownSources": [
+    {
+      "path": "lib/google-tag.ts",
+      "bytes": 785,
+      "gzipBytes": 427
+    },
+    {
+      "path": "lib/tracking.ts",
+      "bytes": 3888,
+      "gzipBytes": 1492
+    },
+    {
+      "path": "lib/analytics.ts",
+      "bytes": 1195,
+      "gzipBytes": 538
+    },
+    {
+      "path": "components/nv/tracking.tsx",
+      "bytes": 3042,
+      "gzipBytes": 1146
+    }
+  ],
+  "trackingContainingChunks": [
+    {
+      "path": "455-aca8a795de59a786.js",
+      "bytes": 12600,
+      "gzipBytes": 4977
+    },
+    {
+      "path": "app\\layout-3a157984c9bcf333.js",
+      "bytes": 18443,
+      "gzipBytes": 6598
+    }
+  ],
+  "homepage": {
+    "htmlBytes": 113567,
+    "gzipBytes": 18538,
+    "loaderCount": 1
+  },
+  "limits": "Source/chunk sizes are inventories, not an incremental bundle comparison. External bytes are decoded payload, not on-wire transfer. No Lighthouse or before/after Core Web Vitals measurement."
+}

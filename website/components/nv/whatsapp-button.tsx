@@ -16,6 +16,7 @@ export function WhatsappButton() {
   return (
     <a
       className="whatsapp-float"
+      data-tracking="manual"
       href={whatsappUrl()}
       target="_blank"
       rel="noopener noreferrer"

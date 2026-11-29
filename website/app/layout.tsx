@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { SiteHeader } from "@/components/nv/site-header";
 import { SiteFooter } from "@/components/nv/site-footer";
 import { ScrollHistory } from "@/components/nv/scroll-history";
 import { WhatsappButton } from "@/components/nv/whatsapp-button";
 import { pageMetadata, siteOrigin } from "@/lib/site";
+import { googleTagHead } from "@/lib/google-tag";
+import { Tracking } from "@/components/nv/tracking";
 import "./globals.css";
 import "./refinements.css";
 export const metadata: Metadata = {
@@ -37,7 +40,11 @@ export default function RootLayout({
   };
   return (
     <html lang="pt-BR" className="dark">
+      <head dangerouslySetInnerHTML={{ __html: googleTagHead }} />
       <body>
+        <Suspense fallback={null}>
+          <Tracking />
+        </Suspense>
         <a className="skip-link" href="#main">
           Pular para o conteúdo
         </a>

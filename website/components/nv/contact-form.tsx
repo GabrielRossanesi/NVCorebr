@@ -245,6 +245,7 @@ export function ContactForm({
         <div className="form-actions">
           <a
             ref={link}
+            data-tracking="manual"
             className="button primary"
             href={messageUrl}
             target="_blank"
@@ -255,7 +256,11 @@ export function ContactForm({
                 event.preventDefault();
                 return;
               }
-              track("whatsapp_open", { source: "contact_form", intent });
+              track("whatsapp_open", {
+                source: "contact_form",
+                intent,
+                product,
+              });
             }}
           >
             <WhatsappIcon />
