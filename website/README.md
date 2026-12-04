@@ -55,7 +55,7 @@ O starter inicial de Sites usava Vinext beta. O QA do build revelou erros de pre
 
 Copie `.env.example` para `.env.local` no desenvolvimento. No host, configure:
 
-- `NEXT_PUBLIC_SITE_URL`: origem pública verificada; recompilar após definir. Sem ela: noindex, nenhum canonical fictício, sitemap vazio e robots bloqueia indexação.
+- `NEXT_PUBLIC_SITE_URL`: configure para sobrescrever a origem canônica e recompile. Na produção da Vercel, o padrão é `https://www.nvcore.com.br`. Sem uma origem configurada em outros ambientes, o sitemap fica vazio e a indexação fica bloqueada.
 
 ## Contato por WhatsApp
 

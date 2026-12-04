@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { pages, pageTitle, type PublicRoute } from "./pages";
 
 export const siteOrigin = (() => {
-  const value = process.env.NEXT_PUBLIC_SITE_URL;
+  const productionOrigin =
+    process.env.VERCEL_ENV === "production"
+      ? "https://www.nvcore.com.br"
+      : undefined;
+  const value = process.env.NEXT_PUBLIC_SITE_URL || productionOrigin;
   if (!value) return undefined;
   try {
     const u = new URL(value);

@@ -89,10 +89,21 @@ assert.ok(
   }).includes("*E-mail:* qa@example.test\n*Empresa:* NV QA"),
 );
 
-process.env.NEXT_PUBLIC_SITE_URL = "https://nv.example.test";
-const { pageMetadata, publicRoutes } = await import(
-  pathToFileURL(resolve(temp, "site.mjs")).href
+const siteModule = pathToFileURL(resolve(temp, "site.mjs")).href;
+const deploymentEnvironment = process.env.VERCEL_ENV;
+delete process.env.NEXT_PUBLIC_SITE_URL;
+process.env.VERCEL_ENV = "production";
+assert.equal(
+  (await import(`${siteModule}?production`)).siteOrigin,
+  "https://www.nvcore.com.br",
 );
+process.env.VERCEL_ENV = "preview";
+assert.equal((await import(`${siteModule}?preview`)).siteOrigin, undefined);
+if (deploymentEnvironment === undefined) delete process.env.VERCEL_ENV;
+else process.env.VERCEL_ENV = deploymentEnvironment;
+
+process.env.NEXT_PUBLIC_SITE_URL = "https://nv.example.test";
+const { pageMetadata, publicRoutes } = await import(siteModule);
 assert.equal(
   pageMetadata("/products/med").alternates.canonical,
   "https://nv.example.test/products/med",
@@ -198,7 +209,7 @@ const report = {
   date: new Date().toISOString().slice(0, 10),
   routes,
   contactAssertions: 13,
-  metadataTests: 3,
+  metadataTests: 5,
   contrast: ratios,
   largestChunks: sizes.slice(0, 8),
 };
