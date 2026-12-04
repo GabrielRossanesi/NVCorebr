@@ -19,7 +19,7 @@ npm run build
 npm start
 ```
 
-Prévia compilada: http://127.0.0.1:5175. Se o npm do PATH falhar neste computador, use `node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js"` seguido do comando npm desejado.
+Prévia compilada: http://127.0.0.1:5175. O build de produção usa Webpack no computador e na Vercel. Se o npm do PATH falhar neste computador, use `node "C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js"` seguido do comando npm desejado.
 
 ## Verificar
 
