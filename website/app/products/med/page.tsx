@@ -29,7 +29,7 @@ export default function Med() {
         <ProductScene id="med" />
       </section>
       <section className="section wrap med-editorial">
-        <h2>Plantões e profissionais na mesma escala</h2>
+        <h2>Escalas e documentação</h2>
         <div className="med-text">
           <p>
             Consulte a escala semanal ou mensal por unidade, setor e
@@ -41,10 +41,6 @@ export default function Med() {
       <section className="wrap med-flow" aria-label="Cobertura de plantões">
         <div>
           <h3>Cobertura por turno</h3>
-          <p>
-            Veja quais turnos estão completos e quais ainda têm vagas ou
-            aguardam confirmação.
-          </p>
         </div>
         <div className="coverage-legend">
           <span>
@@ -69,10 +65,10 @@ export default function Med() {
         </Link>
       </section>
       <Cta
-        title="Quer conhecer o NV Med?"
-        description="Fale com nossa equipe sobre a gestão de escalas da sua operação."
+        title="Dúvidas sobre o NV Med?"
+        description="Tire dúvidas sobre a gestão de escalas da sua operação."
         href={contact}
-        label="Conversar sobre o NV Med"
+        label="Falar sobre o NV Med"
       />
       <Motion route="/products/med" />
     </main>

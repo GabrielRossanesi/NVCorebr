@@ -19,8 +19,8 @@ export default function Solutions() {
           <Brand name="solutions" />
           <h1>Criação de sites e sistemas personalizados</h1>
           <p className="opening-description">
-            Desenvolvemos sites institucionais, landing pages, CRM e sistemas
-            web para os processos da sua empresa.
+            Desenvolvemos landing pages para campanhas, CRM para organizar
+            vendas e sistemas web para processos internos.
           </p>
           <Link href="/contact" className="button primary">
             Solicitar orçamento
@@ -31,10 +31,10 @@ export default function Solutions() {
       <div className="surface-light">
         <section className="section wrap web-services">
           <div className="section-heading">
-            <h2>Sites e landing pages na prática</h2>
+            <h2>Sites e landing pages</h2>
             <p>
-              Um site institucional apresenta a empresa e seus serviços. Uma
-              landing page concentra a atenção em uma oferta ou campanha.
+              Um site apresenta sua empresa. Uma landing page ajuda a captar
+              contatos para uma oferta ou campanha específica.
             </p>
           </div>
           <WebProject />
@@ -54,9 +54,6 @@ export default function Solutions() {
       <section className="section wrap solutions-capabilities">
         <div className="section-heading">
           <h2>Serviços da NV Solutions</h2>
-          <p>
-            Escolha um serviço para conhecer os detalhes e pedir um orçamento.
-          </p>
         </div>
         <Capabilities />
       </section>
@@ -64,7 +61,6 @@ export default function Solutions() {
         <section className="section wrap process-section">
           <div className="process-intro">
             <h2>Do orçamento à publicação</h2>
-            <p>Alinhamos as etapas com você, da primeira conversa à entrega.</p>
           </div>
           <div className="process-timeline">
             <span className="process-rail" aria-hidden="true" />

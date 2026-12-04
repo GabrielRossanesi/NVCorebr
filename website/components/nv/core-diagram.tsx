@@ -8,10 +8,6 @@ export function CoreDiagram() {
       className="core-diagram"
       aria-label="NV Core conecta NV Hub, NV Med e NV Solutions"
     >
-      <div className="diagram-caption">
-        <span>O ponto de conexão.</span>
-        <span>NV / Core</span>
-      </div>
       <svg
         className="core-drawing"
         viewBox="0 0 640 520"
@@ -86,7 +82,6 @@ export function CoreDiagram() {
         <span className="node-square" />
         NV Solutions
       </Link>
-      <div className="diagram-footnote">Design + produto + engenharia</div>
     </div>
   );
 }

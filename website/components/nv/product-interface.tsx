@@ -32,19 +32,16 @@ export function ProductInterface({ id }: { id: "hub" | "med" }) {
                     title: "Novo",
                     name: "Empresa Exemplo A",
                     tag: "Primeiro contato",
-                    number: "01",
                   },
                   {
                     title: "Em Atendimento",
                     name: "Empresa Exemplo B",
                     tag: "Contexto do projeto",
-                    number: "02",
                   },
                   {
                     title: "Qualificado",
                     name: "Empresa Exemplo C",
                     tag: "Próxima conversa",
-                    number: "03",
                   },
                 ].map((column) => (
                   <div className="lead-column" key={column.title}>
@@ -54,7 +51,6 @@ export function ProductInterface({ id }: { id: "hub" | "med" }) {
                       <span>1</span>
                     </div>
                     <div className="lead-card">
-                      <small>DEMONSTRAÇÃO / {column.number}</small>
                       <strong>{column.name}</strong>
                       <span>{column.tag}</span>
                       <div className="lead-card-footer">
@@ -73,7 +69,7 @@ export function ProductInterface({ id }: { id: "hub" | "med" }) {
           <div>
             <small>PLANNER OPERACIONAL</small>
             <strong>Agenda do dia</strong>
-            <span>Tarefas · Publicações</span>
+            <span>Tarefas e publicações</span>
           </div>
           <div className="planner-row">
             <i />
@@ -127,7 +123,7 @@ export function ProductInterface({ id }: { id: "hub" | "med" }) {
                 <div className="schedule-label">
                   <strong>Setor {sector}</strong>
                   <span>Unidade Exemplo</span>
-                  <small>07:00 — 19:00</small>
+                  <small>07:00 às 19:00</small>
                 </div>
                 {[0, 1, 2].map((day) => (
                   <div

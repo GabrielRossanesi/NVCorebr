@@ -37,17 +37,17 @@ export const capabilities = [
       "Apresente sua empresa com um site profissional que funciona bem no computador e no celular.",
     description:
       "Para empresas que precisam apresentar serviços, portfólio e canais de contato. Desenvolvemos sites institucionais responsivos, com navegação clara e estrutura preparada para mecanismos de busca.",
-    action: "Criar meu site",
+    action: "Solicitar orçamento de site",
   },
   {
     id: "landing-page",
     intent: "landing-page",
     title: "Landing pages",
     summary:
-      "Dê foco a um serviço ou campanha e facilite o próximo passo de quem chega à página.",
+      "Capte contatos para um serviço ou campanha em uma página dedicada.",
     description:
       "Uma página dedicada a uma oferta, serviço ou campanha. Para empresas que querem captar contatos, receber pedidos de orçamento ou direcionar visitantes ao WhatsApp.",
-    action: "Criar minha landing page",
+    action: "Solicitar orçamento de landing page",
   },
   {
     id: "crm-erp",
@@ -67,7 +67,7 @@ export const capabilities = [
       "Organize processos, informações e equipes em um sistema web feito para sua empresa.",
     description:
       "Para empresas cujas rotinas exigem ferramentas próprias. Desenvolvemos portais, painéis e sistemas internos para centralizar dados, organizar acessos e reduzir tarefas manuais.",
-    action: "Desenvolver meu sistema",
+    action: "Solicitar orçamento de sistema",
   },
   {
     id: "erp",

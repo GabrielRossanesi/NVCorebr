@@ -19,9 +19,8 @@ export default function About() {
             <Brand symbolOnly />
           </div>
           <p className="lead">
-            Somos uma empresa de desenvolvimento de software. Criamos e mantemos
-            produtos próprios e desenvolvemos sites e sistemas sob medida pela
-            NV Solutions.
+            Criamos sites e sistemas sob medida pela NV Solutions. Também
+            desenvolvemos e mantemos o NV Hub e o NV Med.
           </p>
         </div>
       </section>
@@ -29,9 +28,8 @@ export default function About() {
         <section className="section wrap about-manifesto">
           <h2>Do planejamento ao uso</h2>
           <p>
-            Planejamos o projeto com quem vai usá-lo, testamos os fluxos antes
-            da entrega e alinhamos como a solução pode evoluir depois da
-            publicação.
+            Definimos o escopo com sua equipe, testamos os fluxos antes da
+            entrega e alinhamos os próximos ajustes após a publicação.
           </p>
           <Lifecycle />
         </section>

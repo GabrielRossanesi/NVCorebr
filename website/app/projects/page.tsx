@@ -16,10 +16,6 @@ export default function Projects() {
       <div className="surface-light">
         <section className="wrap page-opening projects-opening">
           <h1>Portfólio de sites e sistemas</h1>
-          <p className="opening-description">
-            Veja o site institucional da NV Core e conheça os sistemas que
-            desenvolvemos como produtos próprios.
-          </p>
         </section>
         <section className="section wrap web-services">
           <h2>Desenvolvimento web</h2>
@@ -43,7 +39,7 @@ export default function Projects() {
         </section>
       </div>
       <section className="section wrap project-products">
-        <h2>Sistemas que desenvolvemos</h2>
+        <h2>Produtos próprios</h2>
         <div className="project-index">
           {products.map((product) => (
             <Link

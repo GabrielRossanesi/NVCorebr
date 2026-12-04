@@ -11,10 +11,6 @@ export default function Products() {
     <main id="main" tabIndex={-1}>
       <section className="wrap page-opening products-opening">
         <h1>Produtos da NV Core</h1>
-        <p className="opening-description">
-          Conheça o NV Hub para gestão empresarial e o NV Med para gestão de
-          escalas médicas.
-        </p>
       </section>
       <section
         className="wrap products-explore-section"
@@ -32,8 +28,8 @@ export default function Products() {
         <Ecosystem />
       </section>
       <Cta
-        title="Quer conhecer um produto?"
-        description="Escolha o NV Hub ou o NV Med e fale com nossa equipe."
+        title="Dúvidas sobre os produtos?"
+        description="Escolha o NV Hub ou o NV Med para conversar pelo WhatsApp."
         href="/contact?intent=product"
         label="Falar sobre os produtos"
       />

@@ -16,10 +16,6 @@ export default function Home() {
     <main id="main" tabIndex={-1}>
       <section className="hero wrap">
         <div className="hero-copy">
-          <p className="intro-label">
-            <span className="small-core" />
-            Products & engineering
-          </p>
           <h1>
             Tecnologia
             <br />
@@ -28,39 +24,32 @@ export default function Home() {
             núcleo próprio.
           </h1>
           <p className="hero-description">
-            Desenvolvemos produtos próprios e criamos sistemas, plataformas e
-            integrações sob medida para empresas.
+            Criamos sites, landing pages, CRM e sistemas sob medida. Também
+            desenvolvemos o NV Hub e o NV Med.
           </p>
           <div className="actions">
             <Link className="button primary" href="/solutions">
-              Ver soluções sob medida
+              Ver serviços
             </Link>
             <Link className="text-link" href="/products">
-              Explore os produtos NV
+              Ver produtos
             </Link>
           </div>
         </div>
         <CoreDiagram />
         <div className="hero-bottom">
-          <span>Produtos próprios. Engenharia sob medida.</span>
           <a href="#ecosystem">
-            Produtos e soluções <span className="scroll-line" />
+            Serviços sob medida <span className="scroll-line" />
           </a>
         </div>
       </section>
       <div className="surface-light">
         <section id="ecosystem" className="section wrap home-services">
           <div className="section-heading">
-            <h2>Sites, landing pages, CRM e sistemas para sua empresa</h2>
-            <div>
-              <p>
-                Da presença online à organização das rotinas de trabalho,
-                criamos soluções digitais sob medida.
-              </p>
-              <Link className="button primary" href="/contact">
-                Solicitar orçamento
-              </Link>
-            </div>
+            <h2>Sites e sistemas sob medida</h2>
+            <Link className="button primary" href="/contact">
+              Solicitar orçamento
+            </Link>
           </div>
           <div className="service-grid">
             {primaryServices.map((service) => (
@@ -84,11 +73,8 @@ export default function Home() {
         <section className="section wrap home-solutions">
           <div className="home-solutions-copy">
             <Brand name="solutions" />
-            <h2>Soluções sob medida para sua empresa</h2>
-            <p>
-              Na NV Solutions, você também pode contratar ERP, APIs, integrações
-              e automações para conectar ferramentas e organizar sua operação.
-            </p>
+            <h2>ERP, APIs, integrações e automações</h2>
+            <p>Conecte sistemas e organize as rotinas da empresa.</p>
             <Link href="/solutions" className="text-link">
               Conhecer todos os serviços
             </Link>
@@ -98,17 +84,16 @@ export default function Home() {
       </div>
       <div className="surface-light">
         <section className="section wrap home-project">
-          <h2>Projetos e portfólio</h2>
-          <WebProject />
+          <h2>Portfólio</h2>
+          <WebProject showSiteLink={false} />
           <Link className="text-link" href="/projects">
-            Ver todos os projetos
+            Ver portfólio
           </Link>
         </section>
       </div>
       <section className="section wrap home-products">
         <div className="section-heading">
           <h2>Nossos produtos</h2>
-          <p>Desenvolvemos e mantemos o NV Hub e o NV Med.</p>
         </div>
         <ProductShowcase />
       </section>
@@ -116,10 +101,6 @@ export default function Home() {
         <section className="section wrap home-differentials">
           <div className="section-heading">
             <h2>Como trabalhamos</h2>
-            <p>
-              A experiência de manter nossos próprios produtos orienta as
-              decisões que tomamos com cada cliente.
-            </p>
           </div>
           <div className="service-grid">
             <article>

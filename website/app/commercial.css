@@ -42,7 +42,6 @@
 }
 
 .home-services .section-heading,
-.home-differentials .section-heading,
 .web-services .section-heading {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
@@ -51,7 +50,7 @@
 }
 
 .home-services .section-heading .button {
-  margin-top: 24px;
+  justify-self: start;
 }
 
 .service-grid {
@@ -96,11 +95,12 @@
 }
 
 .home-solutions-copy {
-  max-width: 780px;
+  max-width: 960px;
   margin-bottom: clamp(32px, 5vw, 64px);
 }
 
 .home-solutions-copy h2 {
+  font-size: clamp(32px, 3.6vw, 56px);
   margin-block: 20px 16px;
 }
 
@@ -196,6 +196,16 @@
   grid-template-columns: 1fr auto;
 }
 
+.contact-direct {
+  color: var(--nv-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body:has(.contact-opening) .whatsapp-float {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -204,7 +214,6 @@
 
 @media (max-width: 800px) {
   .home-services .section-heading,
-  .home-differentials .section-heading,
   .web-services .section-heading,
   .web-project,
   .home-differentials .service-grid,

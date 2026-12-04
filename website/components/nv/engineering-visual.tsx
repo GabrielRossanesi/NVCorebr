@@ -7,8 +7,8 @@ const focus: Record<string, [string, string, string]> = {
   "landing-page": ["OFERTA", "FORMULÁRIO", "CONTATOS"],
   web: ["NAVEGAÇÃO", "SERVIÇOS", "CONTATOS"],
   integrations: ["SISTEMAS", "CONEXÕES", "DADOS COMPARTILHADOS"],
-  automation: ["ENTRADA", "ETAPAS · REGRAS", "RESULTADO"],
-  platforms: ["USUÁRIOS", "MÓDULOS · ACESSOS", "DADOS COMPARTILHADOS"],
+  automation: ["ENTRADA", "REGRAS", "RESULTADO"],
+  platforms: ["USUÁRIOS", "PERMISSÕES", "DADOS COMPARTILHADOS"],
 };
 
 function ApplicationModules({ active }: { active: string }) {
@@ -79,10 +79,6 @@ export function EngineeringVisual({
       data-capability={active}
       aria-hidden="true"
     >
-      <div className="engineering-visual-top">
-        <span>NV SOLUTIONS</span>
-        <span>COMO A SOLUÇÃO SE ORGANIZA</span>
-      </div>
       <svg viewBox="0 0 600 470" fill="none" aria-hidden="true">
         <g className="engineering-grid" stroke="currentColor" opacity=".14">
           <path d="M0 90H600M0 190H600M0 290H600M0 390H600M100 0V470M200 0V470M300 0V470M400 0V470M500 0V470" />

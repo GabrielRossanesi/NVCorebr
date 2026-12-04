@@ -17,10 +17,10 @@ export default function Hub() {
             Todos os produtos
           </Link>
           <Brand name="hub" />
-          <h1>Gestão empresarial em um só lugar</h1>
+          <h1>Gestão de clientes e tarefas</h1>
           <p className="opening-description">
-            Organize clientes e tarefas da equipe em uma plataforma para
-            agências, consultorias e empresas de serviços.
+            Para agências, consultorias e empresas de serviços que precisam
+            acompanhar o trabalho da equipe.
           </p>
           <Link className="button product-button" href={contact}>
             Falar sobre o NV Hub
@@ -32,12 +32,11 @@ export default function Hub() {
         <span className="statement-glyph">
           <Brand symbolOnly name="hub" />
         </span>
-        <h2>Clientes e tarefas da equipe</h2>
+        <h2>Recursos do NV Hub</h2>
         <div>
           <p>
-            Consulte os cadastros de clientes e organize as atividades do dia,
-            da semana ou do mês. Os módulos disponíveis dependem das permissões
-            e da configuração da organização.
+            Os módulos disponíveis dependem das permissões e da configuração da
+            sua empresa.
           </p>
         </div>
       </section>
@@ -54,10 +53,9 @@ export default function Hub() {
           </p>
         </article>
         <article>
-          <h3>Leads e propostas na demonstração</h3>
+          <h3>Demonstração de leads e propostas</h3>
           <p>
-            Na versão demonstrativa, explore a lista e o quadro de leads por
-            etapa e o fluxo de propostas.
+            Veja a lista de leads, o quadro por etapa e o fluxo de propostas.
           </p>
         </article>
       </section>
@@ -69,10 +67,10 @@ export default function Hub() {
         </Link>
       </section>
       <Cta
-        title="Quer conhecer o NV Hub?"
-        description="Fale com nossa equipe sobre os recursos da plataforma para sua empresa."
+        title="Dúvidas sobre o NV Hub?"
+        description="Tire dúvidas sobre os recursos disponíveis para sua equipe."
         href={contact}
-        label="Conversar sobre o NV Hub"
+        label="Falar sobre o NV Hub"
       />
       <Motion route="/products/hub" />
     </main>

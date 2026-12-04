@@ -1,9 +1,16 @@
 import Link from "next/link";
+
+export const projectCta = {
+  title: "Tem um projeto em mente?",
+  description: "Descreva seu projeto e continue a conversa pelo WhatsApp.",
+  label: "Solicitar orçamento",
+};
+
 export function Cta({
-  title = "Vamos conversar sobre seu projeto?",
-  description = "Conte o que a sua empresa precisa e peça um orçamento à nossa equipe.",
+  title = projectCta.title,
+  description = projectCta.description,
   href = "/contact",
-  label = "Solicitar orçamento",
+  label = projectCta.label,
 }: {
   title?: string;
   description?: string;

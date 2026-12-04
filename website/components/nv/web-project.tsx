@@ -3,7 +3,11 @@ import Link from "next/link";
 import desktopPreview from "@/public/projects/nv-core-desktop.webp";
 import mobilePreview from "@/public/projects/nv-core-mobile.webp";
 
-export function WebProject() {
+export function WebProject({
+  showSiteLink = true,
+}: {
+  showSiteLink?: boolean;
+}) {
   return (
     <article className="web-project">
       <div className="web-project-media">
@@ -25,13 +29,14 @@ export function WebProject() {
       <div className="web-project-copy">
         <h3>Site institucional da NV Core</h3>
         <p>
-          O próprio site da NV Core mostra como apresentamos serviços, produtos
-          e canais de contato em uma experiência que se adapta ao computador e
-          ao celular.
+          Site responsivo com catálogo de serviços, portfólio e pedidos de
+          orçamento pelo WhatsApp.
         </p>
-        <Link className="text-link" href="/">
-          Explorar o site
-        </Link>
+        {showSiteLink && (
+          <Link className="text-link" href="/">
+            Ver site institucional
+          </Link>
+        )}
       </div>
     </article>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   Select,
   SelectTrigger,
@@ -43,8 +42,8 @@ export function ContactForm({
       : intent === "crm" || intent === "erp"
         ? "Qual processo você precisa organizar?"
         : intent === "web"
-          ? "Já existe um site? Informe o endereço, se houver."
-          : "Qual é o contexto do projeto?";
+          ? "Endereço do site atual"
+          : "Informações adicionais";
   const messageUrl = whatsappUrl(
     formatContactMessage({
       ...fields,
@@ -78,8 +77,9 @@ export function ContactForm({
     setErrors(next);
     setFeedback("Revise os campos indicados para continuar.");
     requestAnimationFrame(() =>
-      document
-        .getElementById(`contact-${parsed.error.issues[0]?.path[0]}`)
+      link.current
+        ?.closest("form")
+        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
         ?.focus(),
     );
     return false;
@@ -98,33 +98,30 @@ export function ContactForm({
 
   return (
     <form className="contact-form" onSubmit={submit} onFocus={start} noValidate>
-      <fieldset className="intent-fieldset">
-        <legend>Como podemos ajudar?</legend>
-        <RadioGroup
+      <div className="contact-topic">
+        <label htmlFor="contact-intent">Assunto</label>
+        <select
+          id="contact-intent"
+          name="intent"
+          className="contact-select"
           value={intent}
-          onValueChange={(value) => {
-            setIntent(value);
+          onChange={(event) => {
+            setIntent(event.target.value);
             setFeedback("");
             setErrors({});
           }}
-          aria-label="Como podemos ajudar?"
-          className="intent-options"
         >
           {intentions.map((item) => (
-            <label
-              key={item.id}
-              className={intent === item.id ? "selected" : ""}
-            >
-              <RadioGroupItem value={item.id} id={`intent-${item.id}`} />
-              <span>{item.label}</span>
-            </label>
+            <option key={item.id} value={item.id}>
+              {item.label}
+            </option>
           ))}
-        </RadioGroup>
-      </fieldset>
+        </select>
+      </div>
       <fieldset className="details-fieldset">
         <legend>Seus dados e mensagem</legend>
         <div className="form-grid">
-          <div>
+          <div className="form-full">
             <label htmlFor="contact-name">Seu nome</label>
             <Input
               id="contact-name"
@@ -139,37 +136,7 @@ export function ContactForm({
             />
             {error("name")}
           </div>
-          <div>
-            <label htmlFor="contact-email">
-              E-mail <span>(opcional)</span>
-            </label>
-            <Input
-              id="contact-email"
-              name="email"
-              value={fields.email}
-              onChange={(event) => update("email", event.target.value)}
-              type="email"
-              autoComplete="email"
-              maxLength={254}
-              aria-invalid={!!errors.email}
-              aria-describedby={errors.email ? "error-email" : undefined}
-            />
-            {error("email")}
-          </div>
-          <div className="form-full">
-            <label htmlFor="contact-company">
-              Empresa <span>(opcional)</span>
-            </label>
-            <Input
-              id="contact-company"
-              name="company"
-              value={fields.company}
-              onChange={(event) => update("company", event.target.value)}
-              autoComplete="organization"
-              maxLength={160}
-            />
-          </div>
-          {intent === "product" ? (
+          {intent === "product" && (
             <div className="form-full">
               <label htmlFor="contact-product">Qual produto?</label>
               <Select
@@ -199,19 +166,6 @@ export function ContactForm({
               </Select>
               {error("product")}
             </div>
-          ) : (
-            <div className="form-full">
-              <label htmlFor="contact-context">
-                {contextLabel} <span>(opcional)</span>
-              </label>
-              <Input
-                id="contact-context"
-                name="context"
-                value={fields.context}
-                onChange={(event) => update("context", event.target.value)}
-                maxLength={500}
-              />
-            </div>
           )}
           <div className="form-full">
             <label htmlFor="contact-message">
@@ -238,6 +192,50 @@ export function ContactForm({
             </small>
             {error("message")}
           </div>
+          <div>
+            <label htmlFor="contact-email">
+              E-mail <span>(opcional)</span>
+            </label>
+            <Input
+              id="contact-email"
+              name="email"
+              value={fields.email}
+              onChange={(event) => update("email", event.target.value)}
+              type="email"
+              autoComplete="email"
+              maxLength={254}
+              aria-invalid={!!errors.email}
+              aria-describedby={errors.email ? "error-email" : undefined}
+            />
+            {error("email")}
+          </div>
+          <div>
+            <label htmlFor="contact-company">
+              Empresa <span>(opcional)</span>
+            </label>
+            <Input
+              id="contact-company"
+              name="company"
+              value={fields.company}
+              onChange={(event) => update("company", event.target.value)}
+              autoComplete="organization"
+              maxLength={160}
+            />
+          </div>
+          {intent !== "product" && (
+            <div className="form-full">
+              <label htmlFor="contact-context">
+                {contextLabel} <span>(opcional)</span>
+              </label>
+              <Input
+                id="contact-context"
+                name="context"
+                value={fields.context}
+                onChange={(event) => update("context", event.target.value)}
+                maxLength={500}
+              />
+            </div>
+          )}
         </div>
         <div className="form-actions">
           <a
@@ -265,8 +263,7 @@ export function ContactForm({
           </a>
         </div>
         <p className="whatsapp-hint" id="whatsapp-hint">
-          A mensagem será preenchida no WhatsApp em uma nova aba. Você revisa e
-          confirma o envio por lá.
+          Revise a mensagem no WhatsApp antes de enviar.
         </p>
       </fieldset>
       <button type="submit" hidden aria-hidden="true" tabIndex={-1} />
@@ -275,9 +272,6 @@ export function ContactForm({
           <p>{feedback}</p>
         </div>
       )}
-      <noscript>
-        Você também pode conversar pelo botão de WhatsApp no canto da página.
-      </noscript>
     </form>
   );
 }

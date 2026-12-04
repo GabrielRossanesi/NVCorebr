@@ -70,143 +70,148 @@ export function SiteHeader() {
   };
   return (
     <header
-      className={`site-header wrap theme-${path.startsWith("/products/") ? path.split("/").pop() : path === "/solutions" ? "solutions" : "core"}`}
+      className={`site-header theme-${path.startsWith("/products/") ? path.split("/").pop() : path === "/solutions" ? "solutions" : "core"}`}
     >
-      <Link href="/" aria-label="NV Core, início">
-        <Brand />
-      </Link>
-      <nav
-        ref={navigation}
-        className="header-navigation"
-        aria-label="Navegação principal"
-        onPointerLeave={() => {
-          const focused =
-            navigation.current?.querySelector<HTMLAnchorElement>(
-              "a:focus-visible",
-            );
-          if (focused) moveIndicator(focused);
-          else resetIndicator();
-        }}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget))
-            resetIndicator();
-        }}
-      >
-        {links.map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            onPointerEnter={(event) => {
-              if (event.pointerType !== "touch")
-                moveIndicator(event.currentTarget);
-            }}
-            onFocus={(event) => {
-              if (event.currentTarget.matches(":focus-visible"))
-                moveIndicator(event.currentTarget);
-            }}
-            aria-current={
-              path === href || path.startsWith(href + "/") ? "page" : undefined
-            }
-          >
-            {label}
-          </Link>
-        ))}
-        <span className="nav-hover-indicator" aria-hidden="true" />
-      </nav>
-      <Link
-        className="header-contact"
-        href="/contact"
-        aria-current={path === "/contact" ? "page" : undefined}
-      >
-        <span className="contact-label">Solicitar orçamento</span>
-        <span className="contact-square" />
-      </Link>
-      <div className="mobile-menu">
-        <Sheet>
-          <SheetTrigger
-            className="menu-trigger"
-            aria-label="Abrir menu"
-            onClick={() => {
-              menuNavigated.current = false;
-            }}
-          >
-            <span />
-            <span />
-          </SheetTrigger>
-          <SheetContent
-            className="nv-menu"
-            showCloseButton={false}
-            aria-modal="true"
-            onCloseAutoFocus={(event) => {
-              if (menuNavigated.current) {
-                event.preventDefault();
-                document
-                  .querySelector<HTMLElement>("main")
-                  ?.focus({ preventScroll: true });
+      <div className="site-header-inner wrap">
+        <Link href="/" aria-label="NV Core, início">
+          <Brand />
+        </Link>
+        <nav
+          ref={navigation}
+          className="header-navigation"
+          aria-label="Navegação principal"
+          onPointerLeave={() => {
+            const focused =
+              navigation.current?.querySelector<HTMLAnchorElement>(
+                "a:focus-visible",
+              );
+            if (focused) moveIndicator(focused);
+            else resetIndicator();
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget))
+              resetIndicator();
+          }}
+        >
+          {links.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch")
+                  moveIndicator(event.currentTarget);
+              }}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(":focus-visible"))
+                  moveIndicator(event.currentTarget);
+              }}
+              aria-current={
+                path === href || path.startsWith(href + "/")
+                  ? "page"
+                  : undefined
               }
-            }}
-          >
-            <div className="menu-heading">
-              <Brand />
-              <SheetClose className="menu-close" aria-label="Fechar menu">
-                Fechar <span aria-hidden="true">×</span>
-              </SheetClose>
-            </div>
-            <SheetTitle className="sr-only">Menu NV Core</SheetTitle>
-            <SheetDescription className="sr-only">
-              Acesse serviços, produtos, projetos e contato.
-            </SheetDescription>
-            <div
-              className="menu-scroll"
-              onFocusCapture={(event) => {
-                // The dialog wraps keyboard focus without scrolling its contents.
-                event.target.scrollIntoView({
-                  block: "nearest",
-                  inline: "nearest",
-                });
+            >
+              {label}
+            </Link>
+          ))}
+          <span className="nav-hover-indicator" aria-hidden="true" />
+        </nav>
+        <Link
+          className="header-contact"
+          href="/contact"
+          aria-current={path === "/contact" ? "page" : undefined}
+        >
+          <span className="contact-label">Solicitar orçamento</span>
+          <span className="contact-square" />
+        </Link>
+        <div className="mobile-menu">
+          <Sheet>
+            <SheetTrigger
+              className="menu-trigger"
+              aria-label="Abrir menu"
+              onClick={() => {
+                menuNavigated.current = false;
               }}
             >
-              <nav aria-label="Navegação mobile">
-                {[...links, ["/contact", "Contato"]].map(([href, label]) => (
-                  <SheetClose asChild key={href}>
-                    <Link
-                      href={href}
-                      onClick={() => {
-                        menuNavigated.current = true;
-                      }}
-                      aria-current={
-                        path === href || path.startsWith(href + "/")
-                          ? "page"
-                          : undefined
-                      }
-                    >
-                      <span>{label}</span>
-                    </Link>
-                  </SheetClose>
-                ))}
-              </nav>
-              <div className="menu-products">
-                <p>Produtos próprios</p>
-                {products.map(({ id, name }) => (
-                  <SheetClose asChild key={id}>
-                    <Link
-                      href={`/products/${id}`}
-                      aria-current={
-                        path === `/products/${id}` ? "page" : undefined
-                      }
-                      onClick={() => {
-                        menuNavigated.current = true;
-                      }}
-                    >
-                      {name}
-                    </Link>
-                  </SheetClose>
-                ))}
+              <span />
+              <span />
+            </SheetTrigger>
+            <SheetContent
+              className="nv-menu"
+              showCloseButton={false}
+              aria-modal="true"
+              onCloseAutoFocus={(event) => {
+                if (menuNavigated.current) {
+                  event.preventDefault();
+                  document
+                    .querySelector<HTMLElement>("main")
+                    ?.focus({ preventScroll: true });
+                }
+              }}
+            >
+              <div className="menu-heading">
+                <Brand />
+                <SheetClose className="menu-close" aria-label="Fechar menu">
+                  Fechar <span aria-hidden="true">×</span>
+                </SheetClose>
               </div>
-              <p className="menu-signature">Sites e sistemas para empresas.</p>
-            </div>
-          </SheetContent>
-        </Sheet>
+              <SheetTitle className="sr-only">Menu NV Core</SheetTitle>
+              <SheetDescription className="sr-only">
+                Acesse serviços, produtos, projetos e contato.
+              </SheetDescription>
+              <div
+                className="menu-scroll"
+                onFocusCapture={(event) => {
+                  // The dialog wraps keyboard focus without scrolling its contents.
+                  event.target.scrollIntoView({
+                    block: "nearest",
+                    inline: "nearest",
+                  });
+                }}
+              >
+                <nav aria-label="Navegação mobile">
+                  {[...links, ["/contact", "Orçamento"]].map(
+                    ([href, label]) => (
+                      <SheetClose asChild key={href}>
+                        <Link
+                          href={href}
+                          onClick={() => {
+                            menuNavigated.current = true;
+                          }}
+                          aria-current={
+                            path === href || path.startsWith(href + "/")
+                              ? "page"
+                              : undefined
+                          }
+                        >
+                          <span>{label}</span>
+                        </Link>
+                      </SheetClose>
+                    ),
+                  )}
+                </nav>
+                <div className="menu-products">
+                  <p>Produtos próprios</p>
+                  {products.map(({ id, name }) => (
+                    <SheetClose asChild key={id}>
+                      <Link
+                        href={`/products/${id}`}
+                        aria-current={
+                          path === `/products/${id}` ? "page" : undefined
+                        }
+                        onClick={() => {
+                          menuNavigated.current = true;
+                        }}
+                      >
+                        {name}
+                      </Link>
+                    </SheetClose>
+                  ))}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );

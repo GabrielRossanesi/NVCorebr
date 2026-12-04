@@ -9,15 +9,11 @@ export function SiteFooter() {
         <Link href="/" aria-label="NV Core, início">
           <Brand />
         </Link>
-        <p>Sites e sistemas para empresas</p>
         <Link className="text-link" href="/contact">
           Solicitar orçamento
         </Link>
       </div>
       <div className="footer-columns">
-        <div>
-          <p>Desenvolvemos produtos próprios e soluções digitais sob medida.</p>
-        </div>
         <nav aria-label="Produtos no rodapé">
           <h2>Produtos</h2>
           {products.map(({ id, name }) => (
@@ -44,7 +40,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <small>© {new Date().getFullYear()} NV Core</small>
-        <a href="#main">Voltar ao início</a>
+        <a href="#main">Voltar ao topo</a>
       </div>
     </footer>
   );

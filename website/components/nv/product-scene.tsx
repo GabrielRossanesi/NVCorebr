@@ -5,12 +5,10 @@ import { ProductInterface } from "./product-interface";
 const signatures = {
   hub: {
     title: "Gestão",
-    word: "CLIENTES E TAREFAS",
     caption: "Versão demonstrativa com dados fictícios",
   },
   med: {
     title: "Escalas",
-    word: "GESTÃO MÉDICA",
     caption: "Interface ilustrativa com dados fictícios",
   },
 };
@@ -27,10 +25,6 @@ export function ProductScene({
     <figure
       className={`product-scene scene-${id} theme-${id} ${compact ? "scene-compact" : ""}`}
     >
-      <div className="scene-topline" aria-hidden="true">
-        <span>NV / {id.toUpperCase()}</span>
-        <span>{signature.word}</span>
-      </div>
       <div className="scene-canvas" aria-hidden="true">
         <div className="scene-plane scene-plane-back" data-scene-part="" />
         <div className="scene-plane scene-plane-front" data-scene-part="" />

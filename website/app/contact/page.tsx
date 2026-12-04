@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/nv/contact-form";
 import { intentions } from "@/lib/contact";
 import { productIds } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata("/contact");
 
@@ -21,10 +22,19 @@ export default async function Contact({
     <main id="main" tabIndex={-1}>
       <section className="wrap contact-opening">
         <div className="contact-intro">
-          <h1>Solicite um orçamento</h1>
+          <h1>Contato e orçamento</h1>
           <p className="opening-description">
-            Conte o que sua empresa precisa. Você pode pedir um orçamento ou
-            tirar dúvidas sobre o NV Hub e o NV Med pelo WhatsApp.
+            Use o formulário para pedir orçamento ou tirar dúvidas. Se preferir,{" "}
+            <a
+              className="contact-direct"
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Fale direto no WhatsApp (abre em nova aba)"
+            >
+              fale direto no WhatsApp
+            </a>
+            .
           </p>
         </div>
         <ContactForm

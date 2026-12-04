@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { monogramPath, symbolPaths } from "./brand";
+import { projectCta } from "./cta";
 
 export function Convergence() {
   return (
@@ -64,15 +65,12 @@ export function Convergence() {
         </svg>
       </div>
       <div className="convergence-copy">
-        <h2 id="convergence-title">Vamos conversar sobre seu projeto?</h2>
-        <p>
-          Fale com nossa equipe sobre o site, a landing page ou o sistema de que
-          sua empresa precisa.
-        </p>
+        <h2 id="convergence-title">{projectCta.title}</h2>
+        <p>{projectCta.description}</p>
       </div>
       <div className="convergence-actions">
         <Link className="button primary" href="/contact">
-          Solicitar orçamento
+          {projectCta.label}
         </Link>
         <Link className="text-link" href="/products">
           Ver nossos produtos
