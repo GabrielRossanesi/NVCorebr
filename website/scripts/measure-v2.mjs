@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 // Local production transfer inventory; not a Lighthouse or field-vitals score.
 const origin = process.env.QA_ORIGIN ?? "http://127.0.0.1:5175";
 const report = [];
-for (const route of ["/", "/solutions", "/products", "/products/hub", "/products/med", "/products/lex", "/about", "/projects", "/contact"]) {
+for (const route of ["/", "/solutions", "/products", "/products/hub", "/products/med", "/about", "/projects", "/contact"]) {
   const response = await fetch(new URL(route, origin));
   if (!response.ok) throw new Error(`${route}: ${response.status}`);
   const html = await response.text();

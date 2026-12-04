@@ -1,27 +1,20 @@
 import { Brand, monogramPath } from "./brand";
-import { ProductGlyph } from "./product-glyph";
 import type { ProductId } from "@/lib/content";
 import { ProductInterface } from "./product-interface";
 
 const signatures = {
   hub: {
-    title: "Conexão",
-    word: "CONNECT",
-    caption: "Recorte da versão de demonstração (sandbox) · dados fictícios",
+    title: "Gestão",
+    word: "CLIENTES E TAREFAS",
+    caption: "Versão demonstrativa com dados fictícios",
   },
   med: {
-    title: "Continuidade",
-    word: "FLOW",
-    caption: "Interface reconstruída · dados demonstrativos fictícios",
-  },
-  lex: {
-    title: "Estrutura",
-    word: "STRUCTURE",
-    caption: "Composição da identidade NV Lex",
+    title: "Escalas",
+    word: "GESTÃO MÉDICA",
+    caption: "Interface ilustrativa com dados fictícios",
   },
 };
 
-/** Editorial reconstructions for Hub and Med, brand composition for Lex. */
 export function ProductScene({
   id,
   compact = false,
@@ -43,18 +36,12 @@ export function ProductScene({
         <div className="scene-plane scene-plane-front" data-scene-part="" />
         <div className="scene-axis axis-horizontal" />
         <div className="scene-axis axis-vertical" />
-        {id === "lex" ? (
-          <div className="scene-glyph" data-scene-part="">
-            <ProductGlyph id={id} />
-          </div>
-        ) : (
-          <ProductInterface id={id} />
-        )}
+        <ProductInterface id={id} />
         <div className="scene-core" data-scene-part="">
           <svg viewBox="0 0 106 60" fill="currentColor">
             <path d={monogramPath} />
           </svg>
-          <span>ORIGEM / NV CORE</span>
+          <span>NV CORE</span>
         </div>
         <div className="scene-satellite satellite-a" data-scene-part="">
           <Brand name={id} symbolOnly />

@@ -1,50 +1,39 @@
 import Link from "next/link";
 import { Brand } from "./brand";
+import { primaryServices, products } from "@/lib/content";
+
 export function SiteFooter() {
   return (
     <footer className="footer wrap">
-      <div className="footer-epilogue" aria-hidden="true">
-        <span>NV CORE</span>
-        <span>PRODUTO · DESIGN · ENGENHARIA</span>
-        <span>O NÚCLEO CONTINUA.</span>
-      </div>
       <div className="footer-top">
         <Link href="/" aria-label="NV Core, início">
           <Brand />
         </Link>
-        <p>
-          O próximo passo
-          <br />
-          começa no núcleo.
-        </p>
+        <p>Sites e sistemas para empresas</p>
         <Link className="text-link" href="/contact">
-          Entrar em contato
+          Solicitar orçamento
         </Link>
       </div>
       <div className="footer-columns">
         <div>
-          <p>
-            Uma empresa de tecnologia.
-            <br />
-            Produtos próprios e soluções
-            <br />
-            digitais para outras empresas.
-          </p>
+          <p>Desenvolvemos produtos próprios e soluções digitais sob medida.</p>
         </div>
         <nav aria-label="Produtos no rodapé">
           <h2>Produtos</h2>
-          <Link href="/products/hub">NV Hub</Link>
-          <Link href="/products/med">NV Med</Link>
-          <Link href="/products/lex">NV Lex</Link>
-          <Link href="/products">Ecossistema</Link>
+          {products.map(({ id, name }) => (
+            <Link key={id} href={`/products/${id}`}>
+              {name}
+            </Link>
+          ))}
         </nav>
         <nav aria-label="Soluções no rodapé">
           <h2>NV Solutions</h2>
-          <Link href="/solutions#software">Software</Link>
-          <Link href="/solutions#crm-erp">CRM / ERP</Link>
-          <Link href="/solutions#web">Web</Link>
-          <Link href="/solutions#integrations">APIs & integrações</Link>
-          <Link href="/solutions#automation">Automações</Link>
+          {primaryServices.map(({ id, title }) => (
+            <Link key={id} href={`/solutions#${id}`}>
+              {title}
+            </Link>
+          ))}
+          <Link href="/solutions">Todos os serviços</Link>
         </nav>
         <nav aria-label="Empresa no rodapé">
           <h2>Empresa</h2>
@@ -55,7 +44,6 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <small>© {new Date().getFullYear()} NV Core</small>
-        <span>Design, produto e engenharia. No mesmo núcleo.</span>
         <a href="#main">Voltar ao início</a>
       </div>
     </footer>

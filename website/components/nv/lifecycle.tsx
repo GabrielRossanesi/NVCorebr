@@ -4,7 +4,6 @@ export function Lifecycle() {
     <figure className="lifecycle">
       <div className="lifecycle-center">
         <Brand symbolOnly />
-        <span>O ciclo continua.</span>
       </div>
       <ol>
         {["Projetar", "Desenvolver", "Operar", "Evoluir"].map((step, i) => (
@@ -15,7 +14,6 @@ export function Lifecycle() {
           </li>
         ))}
       </ol>
-      <figcaption>O produto conecta todas as etapas.</figcaption>
     </figure>
   );
 }

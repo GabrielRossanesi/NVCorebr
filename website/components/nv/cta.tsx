@@ -1,9 +1,9 @@
 import Link from "next/link";
 export function Cta({
-  title = "O próximo passo do seu negócio pode começar aqui.",
-  description = "Conte o que você precisa construir. A NV Solutions parte do seu desafio.",
+  title = "Vamos conversar sobre seu projeto?",
+  description = "Conte o que a sua empresa precisa e peça um orçamento à nossa equipe.",
   href = "/contact",
-  label = "Converse com a NV",
+  label = "Solicitar orçamento",
 }: {
   title?: string;
   description?: string;

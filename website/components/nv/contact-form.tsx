@@ -15,6 +15,7 @@ import { intentions, contactSchema, type ContactPayload } from "@/lib/contact";
 import { formatContactMessage, whatsappUrl } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import { WhatsappIcon } from "./whatsapp-button";
+import { products } from "@/lib/content";
 
 export function ContactForm({
   initialIntent = "software",
@@ -39,7 +40,7 @@ export function ContactForm({
   const contextLabel =
     intent === "integrations"
       ? "Quais sistemas precisam se conectar?"
-      : intent === "crm-erp"
+      : intent === "crm" || intent === "erp"
         ? "Qual processo você precisa organizar?"
         : intent === "web"
           ? "Já existe um site? Informe o endereço, se houver."
@@ -98,9 +99,7 @@ export function ContactForm({
   return (
     <form className="contact-form" onSubmit={submit} onFocus={start} noValidate>
       <fieldset className="intent-fieldset">
-        <legend>
-          <span>01</span>O que você quer construir?
-        </legend>
+        <legend>Como podemos ajudar?</legend>
         <RadioGroup
           value={intent}
           onValueChange={(value) => {
@@ -108,7 +107,7 @@ export function ContactForm({
             setFeedback("");
             setErrors({});
           }}
-          aria-label="O que você quer construir"
+          aria-label="Como podemos ajudar?"
           className="intent-options"
         >
           {intentions.map((item) => (
@@ -123,9 +122,7 @@ export function ContactForm({
         </RadioGroup>
       </fieldset>
       <fieldset className="details-fieldset">
-        <legend>
-          <span>02</span>Vamos conhecer o seu contexto.
-        </legend>
+        <legend>Seus dados e mensagem</legend>
         <div className="form-grid">
           <div>
             <label htmlFor="contact-name">Seu nome</label>
@@ -193,9 +190,9 @@ export function ContactForm({
                   <SelectValue placeholder="Escolha um produto" />
                 </SelectTrigger>
                 <SelectContent>
-                  {["hub", "med", "lex"].map((id) => (
+                  {products.map(({ id, name }) => (
                     <SelectItem key={id} value={id}>
-                      NV {id[0].toUpperCase() + id.slice(1)}
+                      {name}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -220,7 +217,7 @@ export function ContactForm({
             <label htmlFor="contact-message">
               {intent === "product"
                 ? "O que você gostaria de conhecer?"
-                : "Conte o que precisa mudar."}
+                : "O que sua empresa precisa?"}
             </label>
             <Textarea
               id="contact-message"
@@ -266,7 +263,6 @@ export function ContactForm({
             <WhatsappIcon />
             Continuar no WhatsApp
           </a>
-          <span>Uma conversa direta com a NV.</span>
         </div>
         <p className="whatsapp-hint" id="whatsapp-hint">
           A mensagem será preenchida no WhatsApp em uma nova aba. Você revisa e

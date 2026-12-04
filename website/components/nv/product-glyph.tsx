@@ -53,19 +53,6 @@ export function ProductGlyph({
           <path d="M210 238V340H345" opacity=".4" />
         </g>
       )}
-      {id === "lex" && (
-        <g stroke="currentColor">
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <path
-              key={i}
-              d={`M${65 + i * 12} ${65 + i * 30}H${275 + i * 12}V${110 + i * 30}H${65 + i * 12}Z`}
-              opacity={0.25 + i * 0.12}
-            />
-          ))}
-          <path d="M35 45V350H365M345 35V320H45" opacity=".25" />
-          <path d="M95 175H145M257 175H315" strokeWidth="3" />
-        </g>
-      )}
     </svg>
   );
 }

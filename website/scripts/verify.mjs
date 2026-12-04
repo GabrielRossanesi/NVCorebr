@@ -26,9 +26,11 @@ function compile(source, destination, replacements = []) {
     }).outputText,
   );
 }
-compile("lib/contact.ts", "contact.mjs");
+compile("lib/content.ts", "content.mjs");
+compile("lib/contact.ts", "contact.mjs", [["./content", "./content.mjs"]]);
 compile("lib/whatsapp.ts", "whatsapp.mjs", [["./contact", "./contact.mjs"]]);
-compile("lib/site.ts", "site.mjs");
+compile("lib/pages.ts", "pages.mjs");
+compile("lib/site.ts", "site.mjs", [["./pages", "./pages.mjs"]]);
 compile("app/sitemap.ts", "sitemap.mjs", [["@/lib/site", "./site.mjs"]]);
 compile("app/robots.ts", "robots.mjs", [["@/lib/site", "./site.mjs"]]);
 const { contactSchema } = await import(
@@ -75,7 +77,7 @@ assert.ok(
   !formatContactMessage({
     ...base,
     intent: "product",
-    product: "lex",
+    product: "hub",
     context: "Contexto antigo",
   }).includes("Contexto antigo"),
 );
@@ -88,17 +90,17 @@ assert.ok(
 );
 
 process.env.NEXT_PUBLIC_SITE_URL = "https://nv.example.test";
-const { pageMetadata } = await import(
+const { pageMetadata, publicRoutes } = await import(
   pathToFileURL(resolve(temp, "site.mjs")).href
 );
 assert.equal(
-  pageMetadata("Med", "Descrição", "/products/med").alternates.canonical,
+  pageMetadata("/products/med").alternates.canonical,
   "https://nv.example.test/products/med",
 );
 assert.equal(
   (await import(pathToFileURL(resolve(temp, "sitemap.mjs")).href)).default()
     .length,
-  9,
+  publicRoutes.length,
 );
 assert.equal(
   (await import(pathToFileURL(resolve(temp, "robots.mjs")).href)).default()
@@ -107,18 +109,9 @@ assert.equal(
 );
 
 const origin = process.env.QA_ORIGIN ?? "http://127.0.0.1:5173";
-const routes = [
-  "/",
-  "/solutions",
-  "/products",
-  "/products/hub",
-  "/products/med",
-  "/products/lex",
-  "/projects",
-  "/about",
-  "/contact",
-];
+const routes = publicRoutes;
 const titles = new Set();
+const descriptions = new Set();
 for (const path of routes) {
   const r = await fetch(new URL(path, origin));
   assert.equal(r.status, 200, path);
@@ -130,7 +123,15 @@ for (const path of routes) {
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, path + " single h1");
   assert.match(html, /lang="pt-BR"/);
   assert.match(html, /property="og:title"/);
-  assert.match(html, /name="description"/);
+  const description = html.match(
+    /<meta name="description" content="([^"]+)"/,
+  )?.[1];
+  assert.ok(
+    description && !descriptions.has(description),
+    path + " unique description",
+  );
+  descriptions.add(description);
+  assert.doesNotMatch(html, /nv[ -]?lex|\/products\/lex/i);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /class="whatsapp-float"/);
   assert.match(html, /https:\/\/wa\.me\/5511958846541/);
@@ -138,6 +139,14 @@ for (const path of routes) {
 assert.equal(
   (await fetch(new URL("/api/contact", origin), { method: "POST" })).status,
   404,
+);
+const legacy = await fetch(new URL("/products/lex", origin), {
+  redirect: "manual",
+});
+assert.equal(legacy.status, 308);
+assert.equal(
+  new URL(legacy.headers.get("location"), origin).pathname,
+  "/products",
 );
 assert.equal((await fetch(new URL("/robots.txt", origin))).status, 200);
 assert.equal((await fetch(new URL("/sitemap.xml", origin))).status, 200);
@@ -158,7 +167,9 @@ const pairs = [
   ["body", "#a1afc3", "#080e18"],
   ["text", "#f1f5fb", "#080e18"],
   ["Med", "#65dac5", "#0c1a1d"],
-  ["Lex", "#dbb989", "#080e18"],
+  ["Light body", "#42536a", "#fffFFF"],
+  ["Light link", "#20569d", "#fffFFF"],
+  ["Light button", "#ffffff", "#173a6b"],
   ["button", "#111e32", "#c8ddff"],
   ["error", "#ffb5a5", "#080e18"],
   ["input border", "#6c7d97", "#0c1625"],
@@ -184,16 +195,15 @@ const sizes = readdirSync(chunks)
   })
   .sort((a, b) => b.bytes - a.bytes);
 const report = {
-  date: "2026-10-07",
+  date: new Date().toISOString().slice(0, 10),
   routes,
   contactAssertions: 13,
   metadataTests: 3,
   contrast: ratios,
   largestChunks: sizes.slice(0, 8),
 };
-mkdirSync("docs/qa", { recursive: true });
-writeFileSync("docs/qa/automated.json", JSON.stringify(report, null, 2));
+writeFileSync(resolve(temp, "automated.json"), JSON.stringify(report, null, 2));
 console.log(
-  "PASS: WhatsApp message formatting and validation; 9 SSR routes; metadata, robots, sitemap, 404; contrast.",
+  "PASS: WhatsApp message formatting and validation; 8 public routes and legacy redirect; metadata, robots, sitemap, 404; contrast.",
 );
 console.log(JSON.stringify(report.largestChunks, null, 2));

@@ -1,101 +1,96 @@
-import { Motion } from "@/components/nv/motion";
 import Link from "next/link";
+import { Motion } from "@/components/nv/motion";
 import { Brand } from "@/components/nv/brand";
 import { Capabilities } from "@/components/nv/capabilities";
 import { EngineeringVisual } from "@/components/nv/engineering-visual";
+import { WebProject } from "@/components/nv/web-project";
 import { Cta } from "@/components/nv/cta";
-import { processSteps } from "@/lib/content";
+import { primaryServices, processSteps } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "NV Solutions | Engenharia para o seu negócio",
-  "Sistemas personalizados, CRM, ERP, plataformas, web, APIs, integrações e automações. A engenharia da NV Core aplicada ao seu negócio.",
-  "/solutions",
-);
+import { serviceSchema } from "@/lib/structured-data";
+
+export const metadata = pageMetadata("/solutions");
+
 export default function Solutions() {
   return (
     <main id="main" tabIndex={-1} className="theme-solutions">
       <section className="solutions-opening wrap page-opening">
         <div>
           <Brand name="solutions" />
-          <h1>
-            O seu desafio.
-            <br />A nossa
-            <br />
-            engenharia.
-          </h1>
+          <h1>Criação de sites e sistemas personalizados</h1>
           <p className="opening-description">
-            A capacidade de construir e operar produtos próprios, aplicada ao
-            que o seu negócio precisa.
+            Desenvolvemos sites institucionais, landing pages, CRM e sistemas
+            web para os processos da sua empresa.
           </p>
-          <Link href="/contact?intent=software" className="button primary">
-            Conte seu projeto
+          <Link href="/contact" className="button primary">
+            Solicitar orçamento
           </Link>
         </div>
         <EngineeringVisual />
       </section>
-      <section className="section wrap solutions-capabilities">
-        <div className="section-heading">
-          <div>
-            <p className="section-label">Capacidades</p>
-            <h2>
-              Construído para
-              <br />o seu contexto.
-            </h2>
+      <div className="surface-light">
+        <section className="section wrap web-services">
+          <div className="section-heading">
+            <h2>Sites e landing pages na prática</h2>
             <p>
-              Uma solução começa pelo problema. Explore o que podemos
-              desenvolver com a sua empresa.
+              Um site institucional apresenta a empresa e seus serviços. Uma
+              landing page concentra a atenção em uma oferta ou campanha.
             </p>
           </div>
+          <WebProject />
+          <div className="actions">
+            {primaryServices.slice(0, 2).map((service) => (
+              <Link
+                key={service.id}
+                className="text-link"
+                href={`/contact?intent=${service.intent}`}
+              >
+                {service.action}
+              </Link>
+            ))}
+          </div>
+        </section>
+      </div>
+      <section className="section wrap solutions-capabilities">
+        <div className="section-heading">
+          <h2>Serviços da NV Solutions</h2>
+          <p>
+            Escolha um serviço para conhecer os detalhes e pedir um orçamento.
+          </p>
         </div>
         <Capabilities />
       </section>
-      <section className="section wrap process-section">
-        <div className="process-intro">
-          <p className="section-label">Do entendimento à evolução</p>
-          <h2>
-            Engenharia é<br />
-            um processo.
-            <br />
-            Não uma entrega.
-          </h2>
-          <p>
-            Design, arquitetura e desenvolvimento fazem parte da mesma conversa.
-            Cada etapa cria as condições para a próxima.
-          </p>
-        </div>
-        <div className="process-timeline">
-          <span className="process-rail" aria-hidden="true" />
-          <ol className="process-list">
-            {processSteps.map((step, i) => (
-              <li key={step.title}>
-                <span className="process-number">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-      <section className="section wrap engineering-note">
-        <h2>
-          A experiência de produto
-          <br />
-          faz diferença na solução.
-        </h2>
-        <p>
-          Construir nossos próprios produtos significa lidar com o ciclo
-          inteiro: decisões de design, arquitetura, desenvolvimento, operação e
-          evolução. Essa perspectiva acompanha o trabalho da NV Solutions.
-        </p>
-        <Link className="text-link" href="/products">
-          Conheça o ecossistema de produtos
-        </Link>
-      </section>
+      <div className="surface-light">
+        <section className="section wrap process-section">
+          <div className="process-intro">
+            <h2>Do orçamento à publicação</h2>
+            <p>Alinhamos as etapas com você, da primeira conversa à entrega.</p>
+          </div>
+          <div className="process-timeline">
+            <span className="process-rail" aria-hidden="true" />
+            <ol className="process-list">
+              {processSteps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="process-number" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      </div>
       <Cta />
+      {serviceSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serviceSchema }}
+        />
+      )}
       <Motion route="/solutions" />
     </main>
   );

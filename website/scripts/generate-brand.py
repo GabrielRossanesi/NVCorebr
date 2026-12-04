@@ -12,8 +12,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 source = (ROOT / "components/nv/brand.tsx").read_text(encoding="utf-8")
 core = re.search(r'monogramPath = "([^"]+)"', source).group(1)
 paths = {"core": core}
-paths.update(dict(re.findall(r'(solutions|hub|med|lex):"([^"]+)"', source)))
-colors = {"core": "#6ba7ff", "solutions": "#afbcce", "hub": "#86aaff", "med": "#65dac5", "lex": "#dbb989"}
+paths.update(dict(re.findall(r'(solutions|hub|med):\s*"([^"]+)"', source)))
+colors = {"core": "#6ba7ff", "solutions": "#afbcce", "hub": "#86aaff", "med": "#65dac5"}
 font = TTFont(ROOT / "node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2")
 cmap = font.getBestCmap()
 units = font["head"].unitsPerEm
@@ -43,8 +43,8 @@ for brand, color in colors.items():
     (folder / "symbol.svg").write_text(svg(symbol, 106, 60, label), encoding="utf-8")
     (folder / "reduced.svg").write_text(svg(symbol, 106, 60, label), encoding="utf-8")
     nv, cursor = outline("nv", 600, offset=0)
-    weight = {"hub": 500, "med": 500, "lex": 300}.get(brand, 400)
-    sub, end = outline(brand, weight, offset=cursor + (7 if brand == "lex" else 3), tracking=1.5 if brand == "lex" else -1.6)
+    weight = {"hub": 500, "med": 500}.get(brand, 400)
+    sub, end = outline(brand, weight, offset=cursor + 3)
     width = round(end + 12)
     for theme, foreground in [("light", "#f1f5fb"), ("dark", "#080e18")]:
         wordmark = f'<g fill="{foreground}">{nv}{sub}</g>'
@@ -57,5 +57,5 @@ for brand, color in colors.items():
 
 (ROOT / "public/favicon.svg").write_text((ROOT / "public/brand/core/favicon.svg").read_text(), encoding="utf-8")
 (ROOT / "public/brand/SpaceGrotesk-OFL.txt").write_text((ROOT / "node_modules/@fontsource-variable/space-grotesk/LICENSE").read_text(), encoding="utf-8")
-(ROOT / "public/brand/brand-manifest.json").write_text(json.dumps({"architecture":"NV Core > NV Products / NV Solutions","brands":colors,"symbols":"Shared diagonal geometry; independent product signals","wordmarks":"Outlined Space Grotesk; no external font dependency"}, indent=2), encoding="utf-8")
+(ROOT / "public/brand/brand-manifest.json").write_text(json.dumps({"architecture":"NV Core > Produtos próprios / NV Solutions","brands":colors,"symbols":"Shared diagonal geometry; independent product signals","wordmarks":"Outlined Space Grotesk; no external font dependency"}, indent=2), encoding="utf-8")
 print(f"Generated {len(colors) * 8} SVG assets with outlined wordmarks.")

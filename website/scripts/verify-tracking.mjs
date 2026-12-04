@@ -28,7 +28,8 @@ const window = {
     "https://nvcore.com.br/solutions?email=private%40example.test&utm_source=qa&gclid=qa#private",
   ),
 };
-const tracking = load("lib/tracking.ts", { window }).exports;
+const pages = load("lib/pages.ts").exports;
+const tracking = load("lib/tracking.ts", { window }, () => pages).exports;
 for (const event of tracking.trackingEvents)
   tracking.pushTrackingEvent(event, {
     service_name: "Web",
@@ -85,7 +86,9 @@ assert.equal(tracking.serviceForIntent("product", "med"), "NV Med");
 assert.equal(tracking.serviceForIntent("software"), "Software");
 assert.equal(tracking.serviceForIntent("toString"), undefined);
 assert.doesNotThrow(() =>
-  load("lib/tracking.ts").exports.pushTrackingEvent("cta_click"),
+  load("lib/tracking.ts", {}, () => pages).exports.pushTrackingEvent(
+    "cta_click",
+  ),
 );
 const saved = window.dataLayer;
 window.dataLayer = {
@@ -152,17 +155,7 @@ assert.equal(context.dataLayer[0][2].analytics_storage, "denied");
 assert.equal(context.dataLayer[2].event, "gtm.js");
 
 const origin = process.env.QA_ORIGIN ?? "http://127.0.0.1:5175";
-for (const route of [
-  "/",
-  "/solutions",
-  "/products",
-  "/products/hub",
-  "/products/med",
-  "/products/lex",
-  "/about",
-  "/projects",
-  "/contact",
-]) {
+for (const route of Object.keys(pages.pages)) {
   const response = await fetch(new URL(route, origin));
   assert.equal(response.status, 200);
   const html = await response.text();
@@ -184,5 +177,5 @@ for (const route of [
   );
 }
 console.log(
-  "PASS: tracking privacy allowlist, event bridge, SSR safety, vendor failure, exact snippet, consent defaults, one loader on all 9 routes.",
+  "PASS: tracking privacy allowlist, event bridge, SSR safety, vendor failure, exact snippet, consent defaults, one loader on every public route.",
 );

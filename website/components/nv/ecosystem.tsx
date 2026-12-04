@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { Brand } from "./brand";
-export function Ecosystem({ compact = false }: { compact?: boolean }) {
+import { products } from "@/lib/content";
+
+export function Ecosystem() {
   return (
-    <div className={`ecosystem-map${compact ? " ecosystem-compact" : ""}`}>
-      <div className="ecosystem-core" aria-hidden={compact || undefined}>
+    <div className="ecosystem-map">
+      <div className="ecosystem-core">
         <Brand />
-        {!compact && <span>Um núcleo de engenharia</span>}
       </div>
       <svg
         className="ecosystem-lines"
@@ -23,26 +24,10 @@ export function Ecosystem({ compact = false }: { compact?: boolean }) {
       <div className="ecosystem-branches">
         <div>
           <Link className="ecosystem-branch" href="/products">
-            <span>NV Products</span>
-            <h3>
-              {compact ? (
-                "Produtos próprios"
-              ) : (
-                <>
-                  A nossa visão,
-                  <br />
-                  em forma de produto.
-                </>
-              )}
-            </h3>
+            <h3>Produtos próprios</h3>
           </Link>
-          {compact && (
-            <p className="ecosystem-service">
-              Conheça os produtos para operação empresarial, saúde e jurídico.
-            </p>
-          )}
           <div className="ecosystem-children">
-            {(["hub", "med", "lex"] as const).map((id) => (
+            {products.map(({ id }) => (
               <Link href={`/products/${id}`} key={id}>
                 <Brand name={id} />
               </Link>
@@ -52,28 +37,11 @@ export function Ecosystem({ compact = false }: { compact?: boolean }) {
         <div>
           <Link className="ecosystem-branch" href="/solutions">
             <Brand name="solutions" />
-            <h3>
-              {compact ? (
-                "Software sob medida"
-              ) : (
-                <>
-                  O seu negócio,
-                  <br />
-                  com a nossa engenharia.
-                </>
-              )}
-            </h3>
+            <h3>Desenvolvimento sob medida</h3>
           </Link>
           <p className="ecosystem-service">
-            {compact ? (
-              "Contrate desenvolvimento de sistemas, plataformas e integrações para sua empresa."
-            ) : (
-              <>
-                Software, sistemas de gestão, plataformas,
-                <br />
-                web, integrações e automações.
-              </>
-            )}
+            Sites, landing pages, CRM, sistemas, ERP, APIs, integrações e
+            automações.
           </p>
         </div>
       </div>

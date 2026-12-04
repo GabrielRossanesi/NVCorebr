@@ -4,96 +4,74 @@ import { Ecosystem } from "@/components/nv/ecosystem";
 import { Lifecycle } from "@/components/nv/lifecycle";
 import { Cta } from "@/components/nv/cta";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "A empresa | Design, produto e engenharia",
-  "Conheça a NV Core, empresa de tecnologia que cria e opera produtos próprios e desenvolve soluções digitais para outras empresas.",
-  "/about",
-);
+
+export const metadata = pageMetadata("/about");
+
 export default function About() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="wrap page-opening about-opening">
         <div>
-          <p className="section-label">A NV Core</p>
-          <h1>
-            Construir.
-            <br />
-            Operar.
-            <br />
-            Evoluir.
-          </h1>
+          <h1>Sobre a NV Core</h1>
         </div>
         <div className="about-side">
           <div className="about-mark">
             <Brand symbolOnly />
           </div>
           <p className="lead">
-            Somos uma empresa de tecnologia. Criamos produtos próprios e
-            desenvolvemos soluções digitais para outras empresas.
+            Somos uma empresa de desenvolvimento de software. Criamos e mantemos
+            produtos próprios e desenvolvemos sites e sistemas sob medida pela
+            NV Solutions.
           </p>
         </div>
       </section>
-      <section className="section wrap about-manifesto">
-        <p className="section-label">O que está no centro</p>
-        <h2>
-          O produto não termina
-          <br />
-          quando o código
-          <br />
-          fica pronto.
-        </h2>
-        <p>
-          Projetar, desenvolver, operar e evoluir são partes do mesmo trabalho.
-          É essa visão que conecta NV Products e NV Solutions.
-        </p>
-        <Lifecycle />
-      </section>
-      <section className="section wrap principles">
-        <article>
-          <h3>
-            Clareza
-            <br />
-            antes da complexidade.
-          </h3>
+      <div className="surface-light">
+        <section className="section wrap about-manifesto">
+          <h2>Do planejamento ao uso</h2>
           <p>
-            Design e engenharia começam por entender o problema. As decisões
-            técnicas precisam fazer sentido para quem utiliza a solução.
+            Planejamos o projeto com quem vai usá-lo, testamos os fluxos antes
+            da entrega e alinhamos como a solução pode evoluir depois da
+            publicação.
           </p>
-        </article>
-        <article>
-          <h3>
-            Produto
-            <br />
-            como perspectiva.
-          </h3>
-          <p>
-            Ter produtos próprios traz a responsabilidade de pensar além do
-            lançamento: uso, manutenção e evolução fazem parte do caminho.
-          </p>
-        </article>
-        <article>
-          <h3>
-            Um núcleo.
-            <br />
-            Diferentes contextos.
-          </h3>
-          <p>
-            Cada produto e cada solução têm sua identidade. O que os conecta é a
-            forma de construir tecnologia.
-          </p>
-        </article>
-      </section>
+          <Lifecycle />
+        </section>
+        <section
+          className="section wrap principles"
+          aria-labelledby="principles-title"
+        >
+          <h2 id="principles-title" className="sr-only">
+            Como trabalhamos
+          </h2>
+          <article>
+            <h3>Escopo combinado</h3>
+            <p>
+              Entendemos o problema e definimos prioridades com a empresa antes
+              de começar.
+            </p>
+          </article>
+          <article>
+            <h3>Facilidade de uso</h3>
+            <p>
+              Desenhamos a navegação e os fluxos a partir das tarefas que cada
+              pessoa precisa concluir.
+            </p>
+          </article>
+          <article>
+            <h3>Experiência com produtos próprios</h3>
+            <p>
+              Manter o NV Hub e o NV Med orienta nossas decisões sobre
+              manutenção e evolução.
+            </p>
+          </article>
+        </section>
+      </div>
       <section className="section wrap">
         <div className="section-heading">
-          <h2>A visão vira ecossistema.</h2>
-          <p>
-            Produtos próprios e engenharia sob medida. Duas frentes que
-            compartilham o mesmo núcleo.
-          </p>
+          <h2>O que desenvolvemos</h2>
         </div>
         <Ecosystem />
       </section>
-      <Cta title="Sua próxima construção pode fazer parte desta história." />
+      <Cta />
       <Motion route="/about" />
     </main>
   );

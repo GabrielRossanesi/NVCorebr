@@ -1,15 +1,18 @@
 import { monogramPath } from "./brand";
 const focus: Record<string, [string, string, string]> = {
-  software: ["INTERFACE", "REGRAS DE NEGÓCIO", "PERSISTÊNCIA"],
-  "crm-erp": ["OPERAÇÃO", "CLIENTES · PROCESSOS", "INFORMAÇÃO"],
-  web: ["NAVEGAÇÃO", "CONTEÚDO · EXPERIÊNCIA", "ESTRUTURA"],
-  integrations: ["SISTEMAS", "APIs · CONEXÕES", "DADOS EM TRÂNSITO"],
+  software: ["TELAS", "PROCESSOS", "REGISTROS"],
+  "crm-erp": ["CLIENTES", "OPORTUNIDADES", "HISTÓRICO"],
+  erp: ["GESTÃO", "ROTINAS", "REGISTROS"],
+  api: ["APLICAÇÕES", "API", "DADOS"],
+  "landing-page": ["OFERTA", "FORMULÁRIO", "CONTATOS"],
+  web: ["NAVEGAÇÃO", "SERVIÇOS", "CONTATOS"],
+  integrations: ["SISTEMAS", "CONEXÕES", "DADOS COMPARTILHADOS"],
   automation: ["ENTRADA", "ETAPAS · REGRAS", "RESULTADO"],
   platforms: ["USUÁRIOS", "MÓDULOS · ACESSOS", "DADOS COMPARTILHADOS"],
 };
 
 function ApplicationModules({ active }: { active: string }) {
-  if (active === "crm-erp")
+  if (active === "crm-erp" || active === "erp")
     return (
       <g stroke="currentColor">
         <path d="M125 214H475V254H125ZM125 227H475M125 241H475M234 214V254M376 214V254" />
@@ -30,7 +33,7 @@ function ApplicationModules({ active }: { active: string }) {
         ))}
       </g>
     );
-  if (active === "integrations")
+  if (active === "integrations" || active === "api")
     return (
       <g stroke="currentColor">
         <path d="M145 234H225M375 234H455" />
@@ -71,10 +74,14 @@ export function EngineeringVisual({
 }) {
   const labels = focus[active] ?? focus.software;
   return (
-    <figure className="engineering-visual" data-capability={active}>
+    <figure
+      className="engineering-visual"
+      data-capability={active}
+      aria-hidden="true"
+    >
       <div className="engineering-visual-top">
         <span>NV SOLUTIONS</span>
-        <span>ARQUITETURA EM CAMADAS</span>
+        <span>COMO A SOLUÇÃO SE ORGANIZA</span>
       </div>
       <svg viewBox="0 0 600 470" fill="none" aria-hidden="true">
         <g className="engineering-grid" stroke="currentColor" opacity=".14">
@@ -96,7 +103,7 @@ export function EngineeringVisual({
             fill="var(--surface)"
             stroke="currentColor"
           />
-          {active === "web" ? (
+          {active === "web" || active === "landing-page" ? (
             <g stroke="currentColor">
               <path d="M125 117H290M125 127H265M125 138H235" />
               <rect x="395" y="118" width="75" height="25" rx="1" />
@@ -160,10 +167,6 @@ export function EngineeringVisual({
           <path d={monogramPath} transform="translate(255 420) scale(.85)" />
         </g>
       </svg>
-      <figcaption>
-        <span>Da experiência às conexões.</span>
-        <small>Uma representação da nossa engenharia.</small>
-      </figcaption>
     </figure>
   );
 }

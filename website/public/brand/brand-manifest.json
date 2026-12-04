@@ -1,11 +1,10 @@
 {
-  "architecture": "NV Core > NV Products / NV Solutions",
+  "architecture": "NV Core > Produtos próprios / NV Solutions",
   "brands": {
     "core": "#6ba7ff",
     "solutions": "#afbcce",
     "hub": "#86aaff",
-    "med": "#65dac5",
-    "lex": "#dbb989"
+    "med": "#65dac5"
   },
   "symbols": "Shared diagonal geometry; independent product signals",
   "wordmarks": "Outlined Space Grotesk; no external font dependency"

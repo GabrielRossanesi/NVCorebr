@@ -21,7 +21,7 @@ Não havia outra integração Google no código ativo. Na validação, o contêi
 | Evento           | Situação e disparo                                                                                                                                                                       |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `nv_page_view`   | Entrada e transições SPA; evento interno para configurar `page_view` no GA4.                                                                                                             |
-| `service_view`   | Entrada na rota `/solutions` ou em `/products/hub`, `/products/med`, `/products/lex`. Não significa que cada seção tenha sido lida.                                                      |
+| `service_view`   | Entrada na rota `/solutions` ou em `/products/hub` ou `/products/med`. Não significa que cada seção tenha sido lida.                                                      |
 | `whatsapp_click` | Botão flutuante; formulário somente após validação bem-sucedida; links futuros de WhatsApp. Significa intenção/abertura, sem confirmação de mensagem entregue.                           |
 | `contact_click`  | Links internos para `/contact`, incluindo menu, header, rodapé e CTAs de produtos/serviços.                                                                                              |
 | `cta_click`      | Demais links `.button` / `.text-link`, excluindo os contatos específicos acima.                                                                                                          |
@@ -54,7 +54,7 @@ O site emite um evento comercial específico por clique. Eventos de navegação 
 | `page_path`       | Pathname de uma das nove rotas públicas; `/404` para qualquer rota desconhecida. Sem query ou fragmento.                                                                              |
 | `page_title`      | Título público fixo da rota, correspondente à metadata. Não lê texto do visitante nem depende do momento da atualização do título no SPA. Atualizar o catálogo ao alterar a metadata. |
 | `page_location`   | Origem atual + `page_path`, sem query ou fragmento; usar esta variável nas tags GA4.                                                                                                  |
-| `service_name`    | `NV Solutions`, `NV Hub`, `NV Med`, `NV Lex`, `Software`, `CRM / ERP`, `Web`, `APIs & integrações`, `Automações`, `Ideia de produto`; `null` quando indisponível.                     |
+| `service_name`    | `NV Solutions`, `NV Hub`, `NV Med`, `Software`, `CRM / ERP`, `Web`, `Landing pages`, `ERP`, `APIs`, `APIs & integrações`, `Automações`, `Ideia de produto`; `null` quando indisponível.                     |
 | `button_location` | `header`, `mobile_menu`, `footer`, `hero`, `closing`, `content`, `floating_button`, `contact_form`; `null` em visualizações.                                                          |
 | `contact_method`  | `whatsapp`, `email`, `phone`, `form` ou `null`. `form` nos links de contato indica o destino, sem afirmar envio.                                                                      |
 

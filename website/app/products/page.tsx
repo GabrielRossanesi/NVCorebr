@@ -3,47 +3,39 @@ import { ProductShowcase } from "@/components/nv/product-showcase";
 import { Ecosystem } from "@/components/nv/ecosystem";
 import { Cta } from "@/components/nv/cta";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "Produtos | Ecossistema NV",
-  "NV Hub, NV Med e NV Lex: os produtos próprios da NV Core, conectados por um único núcleo de engenharia.",
-  "/products",
-);
+
+export const metadata = pageMetadata("/products");
+
 export default function Products() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="wrap page-opening products-opening">
-        <p className="section-label">NV Products</p>
-        <h1>
-          Ideias próprias.
-          <br />O mesmo núcleo.
-        </h1>
+        <h1>Produtos da NV Core</h1>
         <p className="opening-description">
-          NV Hub, NV Med e NV Lex. Produtos com identidades próprias,
-          construídos pela NV Core.
+          Conheça o NV Hub para gestão empresarial e o NV Med para gestão de
+          escalas médicas.
         </p>
       </section>
       <section
         className="wrap products-explore-section"
-        aria-label="Produtos NV"
+        aria-labelledby="products-showcase-title"
       >
-        <h2 className="sr-only">Explore os produtos</h2>
+        <h2 className="sr-only" id="products-showcase-title">
+          NV Hub e NV Med
+        </h2>
         <ProductShowcase />
       </section>
       <section className="section wrap">
         <div className="section-heading">
-          <h2>Parte de algo maior.</h2>
-          <p>
-            Cada produto tem seu contexto. Todos compartilham a visão de design,
-            produto e engenharia da NV Core.
-          </p>
+          <h2>Produtos e serviços da NV Core</h2>
         </div>
         <Ecosystem />
       </section>
       <Cta
-        title="Quer conhecer um produto NV?"
-        description="Diga qual produto interessa à sua empresa e inicie uma conversa com o núcleo."
+        title="Quer conhecer um produto?"
+        description="Escolha o NV Hub ou o NV Med e fale com nossa equipe."
         href="/contact?intent=product"
-        label="Conversar sobre produtos"
+        label="Falar sobre os produtos"
       />
       <Motion route="/products" />
     </main>

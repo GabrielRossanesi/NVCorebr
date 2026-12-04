@@ -1,3 +1,5 @@
+import { pages, pageTitle, publicPage } from "./pages";
+
 export const trackingEvents = [
   "whatsapp_click",
   "generate_lead",
@@ -15,10 +17,12 @@ const services = [
   "NV Solutions",
   "NV Hub",
   "NV Med",
-  "NV Lex",
   "Software",
   "CRM / ERP",
   "Web",
+  "Landing pages",
+  "ERP",
+  "APIs",
   "APIs & integrações",
   "Automações",
   "Ideia de produto",
@@ -48,35 +52,12 @@ declare global {
 
 // Fixed public routes and titles prevent user input, arbitrary URLs and query
 // strings from becoming event parameters (including on unknown/404 routes).
-const pages: Record<
-  string,
-  { title: string; service?: TrackingParameters["service_name"] }
-> = {
-  "/": { title: "NV Core | Produtos próprios. Engenharia sob medida." },
-  "/solutions": {
-    title: "NV Solutions | Engenharia para o seu negócio — NV Core",
-    service: "NV Solutions",
-  },
-  "/products": { title: "Produtos | Ecossistema NV — NV Core" },
-  "/products/hub": {
-    title: "NV Hub | Produto próprio da NV Core — NV Core",
-    service: "NV Hub",
-  },
-  "/products/med": {
-    title: "NV Med | Tecnologia para saúde — NV Core",
-    service: "NV Med",
-  },
-  "/products/lex": {
-    title: "NV Lex | Tecnologia para o jurídico — NV Core",
-    service: "NV Lex",
-  },
-  "/projects": { title: "Projetos | O trabalho da NV Core — NV Core" },
-  "/about": { title: "A empresa | Design, produto e engenharia — NV Core" },
-  "/contact": { title: "Contato | Vamos construir juntos — NV Core" },
-};
 
 export function serviceForPath(path: string) {
-  return Object.hasOwn(pages, path) ? pages[path].service : undefined;
+  const route = publicPage(path);
+  if (!route) return undefined;
+  const page = pages[route];
+  return "service" in page ? page.service : undefined;
 }
 
 export function serviceForIntent(
@@ -87,6 +68,10 @@ export function serviceForIntent(
   const names: Record<string, TrackingParameters["service_name"]> = {
     software: "Software",
     "crm-erp": "CRM / ERP",
+    crm: "CRM / ERP",
+    erp: "ERP",
+    api: "APIs",
+    "landing-page": "Landing pages",
     web: "Web",
     integrations: "APIs & integrações",
     automation: "Automações",
@@ -101,20 +86,18 @@ export function pushTrackingEvent(
 ) {
   if (typeof window === "undefined" || !trackingEvents.includes(event)) return;
   const pathname = window.location.pathname;
-  const knownPage = Object.hasOwn(pages, pathname)
-    ? pages[pathname]
-    : undefined;
-  const pagePath = knownPage ? pathname : "/404";
+  const route = publicPage(pathname);
+  const pagePath = route ?? "/404";
   const payload = {
     event,
     page_path: pagePath,
-    page_title: knownPage?.title ?? "Página não encontrada — NV Core",
+    page_title: route ? pageTitle(route) : "Página não encontrada — NV Core",
     // Never forward search, hash, href, referrer, link text or form contents.
     page_location: `${window.location.origin}${pagePath}`,
     // Clear optional keys on every push: GTM's data model persists old values.
     service_name: services.includes(parameters.service_name!)
       ? parameters.service_name
-      : (knownPage?.service ?? null),
+      : (serviceForPath(pathname) ?? null),
     button_location: locations.includes(parameters.button_location!)
       ? parameters.button_location
       : null,

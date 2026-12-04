@@ -4,70 +4,46 @@ import { Brand } from "@/components/nv/brand";
 import { ProductScene } from "@/components/nv/product-scene";
 import { Cta } from "@/components/nv/cta";
 import { pageMetadata } from "@/lib/site";
-export const metadata = pageMetadata(
-  "NV Med | Tecnologia para saúde",
-  "Escalas por unidade e setor, cobertura por turno e acompanhamento documental. Conheça o NV Med, produto próprio da NV Core para a operação médica.",
-  "/products/med",
-);
+
+export const metadata = pageMetadata("/products/med");
+const contact = "/contact?intent=product&product=med";
+
 export default function Med() {
   return (
     <main id="main" tabIndex={-1} className="theme-med">
       <section className="wrap page-opening med-opening">
         <div className="med-title">
           <Link className="back-link" href="/products">
-            Ecossistema NV
+            Todos os produtos
           </Link>
           <Brand name="med" />
-          <h1>
-            Tecnologia.
-            <br />
-            No contexto
-            <br />
-            da saúde.
-          </h1>
+          <h1>Gestão de escalas médicas</h1>
           <p className="opening-description">
-            Escalas por unidade e setor, cobertura por turno e acompanhamento
-            documental. Tecnologia para quem organiza a operação médica.
+            Organize plantões por unidade e setor. Acompanhe a cobertura dos
+            turnos e a documentação dos profissionais.
           </p>
-          <Link
-            href="/contact?intent=product&product=med"
-            className="button product-button"
-          >
-            Conheça o NV Med
+          <Link href={contact} className="button product-button">
+            Falar sobre o NV Med
           </Link>
         </div>
         <ProductScene id="med" />
       </section>
       <section className="section wrap med-editorial">
-        <p className="section-label">Dentro do ecossistema NV</p>
-        <h2>
-          Uma identidade própria.
-          <br />A mesma origem.
-        </h2>
+        <h2>Plantões e profissionais na mesma escala</h2>
         <div className="med-text">
-          <p className="lead">
-            Ver a escala é entender a cobertura da operação.
-          </p>
           <p>
-            Visões semanal e mensal organizam unidades, setores e profissionais.
-            Estados de cobertura destacam vagas e conflitos de horário. A
-            documentação médica acompanha recebimento, análise e validade.
+            Consulte a escala semanal ou mensal por unidade, setor e
+            profissional. Identifique vagas e conflitos de horário e acompanhe o
+            recebimento, a análise e a validade dos documentos.
           </p>
-          <Link
-            className="text-link"
-            href="/contact?intent=product&product=med"
-          >
-            Conversar sobre o produto
-          </Link>
         </div>
       </section>
-      <section className="wrap med-flow" aria-label="Dentro do NV Med">
+      <section className="wrap med-flow" aria-label="Cobertura de plantões">
         <div>
-          <span>UNIDADE → SETOR → TURNO</span>
-          <h3>Contexto antes de complexidade.</h3>
+          <h3>Cobertura por turno</h3>
           <p>
-            Filtros e diferentes visões ajudam a ler a escala no nível de
-            detalhe necessário.
+            Veja quais turnos estão completos e quais ainda têm vagas ou
+            aguardam confirmação.
           </p>
         </div>
         <div className="coverage-legend">
@@ -83,25 +59,20 @@ export default function Med() {
             <i />
             Confirmação pendente
           </span>
-          <small>Estados presentes na interface do produto.</small>
         </div>
       </section>
       <section className="wrap product-siblings">
-        <p>Explore o núcleo</p>
+        <p>Conheça também</p>
         <Link href="/products/hub">
           <Brand name="hub" />
-          <span>Produto próprio NV</span>
-        </Link>
-        <Link href="/products/lex">
-          <Brand name="lex" />
-          <span>Tecnologia para o jurídico</span>
+          <span>Gestão empresarial</span>
         </Link>
       </section>
       <Cta
-        title="O seu contexto merece uma conversa."
-        description="Conte sua relação com o setor de saúde e o que você quer conhecer sobre o NV Med."
-        href="/contact?intent=product&product=med"
-        label="Conversar com a NV"
+        title="Quer conhecer o NV Med?"
+        description="Fale com nossa equipe sobre a gestão de escalas da sua operação."
+        href={contact}
+        label="Conversar sobre o NV Med"
       />
       <Motion route="/products/med" />
     </main>

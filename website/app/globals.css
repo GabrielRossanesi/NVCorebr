@@ -37,7 +37,6 @@
   --solutions: #afbcce;
   --hub: #86aaff;
   --med: #65dac5;
-  --lex: #dbb989;
   --space-page: clamp(24px, 5vw, 96px);
   --radius: 4px;
   --motion-fast: 160ms;
@@ -174,9 +173,6 @@ svg {
 }
 .brand-med {
   --core: var(--med);
-}
-.brand-lex {
-  --core: var(--lex);
 }
 .brand-solutions {
   --core: var(--solutions);
@@ -368,14 +364,8 @@ h1 {
   top: 16%;
   --node-color: var(--med);
 }
-.node-lex {
-  left: 9%;
-  bottom: 9%;
-  --node-color: var(--lex);
-}
 .node-solutions {
   right: -1%;
-  /* Match Lex's connection offset: 20 SVG units lower at aspect-ratio 1.13. */
   bottom: 5.46875%;
   --node-color: var(--solutions);
 }
@@ -971,19 +961,11 @@ h1 {
 .theme-med {
   --product: var(--med);
 }
-.theme-lex {
-  --product: var(--lex);
-}
 .theme-solutions {
   --product: var(--solutions);
 }
 .brand-med .brand-wordmark > span {
   font-weight: 500;
-}
-.brand-lex .brand-wordmark > span {
-  font-weight: 300;
-  letter-spacing: 0.04em;
-  margin-left: 6px;
 }
 .brand-solutions .brand-wordmark > span {
   font-size: 0.85em;
@@ -1414,55 +1396,6 @@ h1 {
   display: inline-block;
   margin-top: 32px;
 }
-.lex-opening {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 4vw;
-  border-bottom: 1px solid color-mix(in srgb, var(--lex) 35%, transparent);
-}
-.lex-opening h1 {
-  font-size: clamp(47px, 5.5vw, 94px);
-}
-.lex-category {
-  font-size: 14px;
-  color: var(--lex);
-  margin-top: 28px;
-}
-.lex-side {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-.lex-side .product-glyph {
-  max-width: 310px;
-  margin-left: auto;
-}
-.lex-side p {
-  font-size: 17px;
-  max-width: 350px;
-}
-.lex-side .button {
-  margin-top: 25px;
-}
-.lex-editorial {
-  display: grid;
-  grid-template-columns: 40px 1.2fr 1fr;
-  gap: 40px;
-}
-.lex-rule {
-  width: 3px;
-  background: var(--lex);
-  align-self: stretch;
-  opacity: 0.8;
-}
-.lex-editorial > div > p + p {
-  margin-top: 24px;
-}
-.lex-editorial .text-link {
-  display: inline-block;
-  margin-top: 30px;
-}
 .about-opening {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1791,13 +1724,6 @@ h1 {
   .statement-glyph {
     grid-column: 1/-1;
   }
-  .lex-editorial {
-    grid-template-columns: 20px 1fr 1fr;
-    gap: 30px;
-  }
-  .lex-opening {
-    grid-template-columns: 1.4fr 1fr;
-  }
   .contact-opening {
     gap: 5vw;
   }
@@ -1897,7 +1823,6 @@ h1 {
   .solutions-opening,
   .hub-opening,
   .med-opening,
-  .lex-opening,
   .about-opening,
   .med-editorial,
   .engineering-note,
@@ -2075,25 +2000,6 @@ h1 {
   }
   .med-editorial .section-label {
     grid-column: auto;
-  }
-  .lex-opening h1 {
-    font-size: clamp(43px, 8.7vw, 70px);
-  }
-  .lex-side .product-glyph {
-    margin: auto;
-    max-width: 350px;
-  }
-  .lex-side > p {
-    max-width: 500px;
-    margin-top: 30px;
-  }
-  .lex-editorial {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-  .lex-rule {
-    height: 2px;
-    width: 100%;
   }
   .about-side .about-mark {
     display: none;

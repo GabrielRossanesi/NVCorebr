@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Brand } from "./brand";
+import { products } from "@/lib/content";
 import {
   Sheet,
   SheetTrigger,
@@ -13,7 +14,7 @@ import {
 } from "@/components/ui/sheet";
 const links = [
   ["/products", "Produtos"],
-  ["/solutions", "Soluções"],
+  ["/solutions", "Serviços"],
   ["/projects", "Projetos"],
   ["/about", "A empresa"],
 ];
@@ -117,7 +118,7 @@ export function SiteHeader() {
         href="/contact"
         aria-current={path === "/contact" ? "page" : undefined}
       >
-        <span className="contact-label">Vamos conversar</span>
+        <span className="contact-label">Solicitar orçamento</span>
         <span className="contact-square" />
       </Link>
       <div className="mobile-menu">
@@ -153,7 +154,7 @@ export function SiteHeader() {
             </div>
             <SheetTitle className="sr-only">Menu NV Core</SheetTitle>
             <SheetDescription className="sr-only">
-              Explore produtos, soluções e a empresa.
+              Acesse serviços, produtos, projetos e contato.
             </SheetDescription>
             <div
               className="menu-scroll"
@@ -185,8 +186,8 @@ export function SiteHeader() {
                 ))}
               </nav>
               <div className="menu-products">
-                <p>Dentro do núcleo</p>
-                {["hub", "med", "lex"].map((id) => (
+                <p>Produtos próprios</p>
+                {products.map(({ id, name }) => (
                   <SheetClose asChild key={id}>
                     <Link
                       href={`/products/${id}`}
@@ -197,16 +198,12 @@ export function SiteHeader() {
                         menuNavigated.current = true;
                       }}
                     >
-                      NV {id[0].toUpperCase() + id.slice(1)}
+                      {name}
                     </Link>
                   </SheetClose>
                 ))}
               </div>
-              <p className="menu-signature">
-                Produtos próprios.
-                <br />
-                Engenharia sob medida.
-              </p>
+              <p className="menu-signature">Sites e sistemas para empresas.</p>
             </div>
           </SheetContent>
         </Sheet>

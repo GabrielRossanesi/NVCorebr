@@ -2,7 +2,7 @@
 
 ## Arquitetura
 
-NV Core é a empresa. NV Products agrupa produtos próprios. NV Solutions identifica a divisão de engenharia para clientes. Novas marcas NV recebem um nome, uma cor e um sinal geométrico; não uma identidade completamente separada.
+NV Core é a empresa. NV Hub e NV Med são produtos próprios. NV Solutions reúne os serviços de desenvolvimento para clientes. Novas marcas NV recebem um nome, uma cor e um sinal geométrico; não uma identidade completamente separada.
 
 | Marca | Cor | Símbolo | Linguagem |
 |---|---|---|---|
@@ -10,9 +10,8 @@ NV Core é a empresa. NV Products agrupa produtos próprios. NV Solutions identi
 | Solutions | #afbcce | Chevrons de construção | Camadas de arquitetura |
 | Hub | #86aaff | Nós conectados | Matriz e conexão |
 | Med | #65dac5 | Continuidade dupla | Fluxo e contexto |
-| Lex | #dbb989 | Planos paralelos | Precisão e estrutura |
 
-Base comum navy #080e18, superfície #101c2c e texto #f1f5fb. Med evita a cruz hospitalar; Lex evita símbolos de advocacia tradicional. Os sinais compartilham construção geométrica e proporções.
+Base comum navy #080e18, superfície #101c2c e texto #f1f5fb. Med evita a cruz hospitalar. Os sinais compartilham construção geométrica e proporções.
 
 Manrope variável: leitura. Space Grotesk variável: títulos e marcas. Duas fontes, um único subset latin; arquivos servidos pelo próprio website.
 

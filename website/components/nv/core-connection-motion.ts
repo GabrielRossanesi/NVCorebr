@@ -1,11 +1,16 @@
 import type { gsap as GSAP } from "gsap";
 
-const timings = [
-  { delay: 1.2, orbit: 3.25, travel: 1.3, pause: 0.65, intensity: 0.88 },
-  { delay: 2.1, orbit: 3.65, travel: 1.45, pause: 0.8, intensity: 0.82 },
-  { delay: 2.8, orbit: 3.45, travel: 1.6, pause: 0.7, intensity: 0.84 },
-  { delay: 3.5, orbit: 3.85, travel: 1.5, pause: 0.9, intensity: 0.8 },
-] as const;
+const timings = {
+  hub: { delay: 1.2, orbit: 3.25, travel: 1.3, pause: 0.65, intensity: 0.88 },
+  med: { delay: 2.1, orbit: 3.65, travel: 1.45, pause: 0.8, intensity: 0.82 },
+  solutions: {
+    delay: 3.5,
+    orbit: 3.85,
+    travel: 1.5,
+    pause: 0.9,
+    intensity: 0.8,
+  },
+} as const;
 
 export function coreConnectionMotion(
   diagram: Element,
@@ -18,8 +23,12 @@ export function coreConnectionMotion(
 
   diagram
     .querySelectorAll<HTMLElement>("[data-core-signal]")
-    .forEach((signal, i) => {
-      const timing = timings[i];
+    .forEach((signal) => {
+      const id = signal.dataset.coreSignal;
+      const timing =
+        id && Object.hasOwn(timings, id)
+          ? timings[id as keyof typeof timings]
+          : undefined;
       const node = diagram.querySelector<HTMLElement>(
         ".node-" + signal.dataset.coreSignal,
       );

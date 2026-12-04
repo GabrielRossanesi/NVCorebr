@@ -42,21 +42,6 @@ export function Convergence() {
                 NV MED
               </text>
             </g>
-            <g color="var(--lex)">
-              <path
-                d={symbolPaths.lex}
-                transform="translate(940 260) scale(.45)"
-                fill="currentColor"
-              />
-              <path
-                data-converge-path=""
-                d="M933 275H820L672 195"
-                stroke="currentColor"
-              />
-              <text x="940" y="309">
-                NV LEX
-              </text>
-            </g>
             <g color="var(--solutions)">
               <path
                 d={symbolPaths.solutions}
@@ -79,19 +64,18 @@ export function Convergence() {
         </svg>
       </div>
       <div className="convergence-copy">
-        <h2 id="convergence-title">
-          Vamos conversar sobre seu projeto?
-        </h2>
+        <h2 id="convergence-title">Vamos conversar sobre seu projeto?</h2>
         <p>
-          Conte à NV Solutions o que a sua empresa precisa desenvolver.
+          Fale com nossa equipe sobre o site, a landing page ou o sistema de que
+          sua empresa precisa.
         </p>
       </div>
       <div className="convergence-actions">
-        <Link className="button primary" href="/contact?intent=software">
-          Conte seu projeto
+        <Link className="button primary" href="/contact">
+          Solicitar orçamento
         </Link>
         <Link className="text-link" href="/products">
-          Explore os produtos NV
+          Ver nossos produtos
         </Link>
       </div>
     </section>

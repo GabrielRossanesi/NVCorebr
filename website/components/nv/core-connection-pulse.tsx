@@ -2,7 +2,6 @@
 const connections = [
   { name: "hub", path: "M28 70H80V198H130", entry: [130, 198] },
   { name: "med", path: "M615 85H560V195H475", entry: [475, 195] },
-  { name: "lex", path: "M100 450H310V362", entry: [310, 362] },
   { name: "solutions", path: "M620 470H595V330H500", entry: [500, 330] },
 ] as const;
 

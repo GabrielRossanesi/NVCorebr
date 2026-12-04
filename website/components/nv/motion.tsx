@@ -315,7 +315,6 @@ export function Motion({ route }: { route: string }) {
             const colors: Record<string, string> = {
               hub: "#86aaff",
               med: "#65dac5",
-              lex: "#dbb989",
               solutions: "#afbcce",
             };
             overlay.current.style.setProperty(
@@ -377,11 +376,9 @@ export function Motion({ route }: { route: string }) {
               ? "hub"
               : path === "/products/med"
                 ? "med"
-                : path === "/products/lex"
-                  ? "lex"
-                  : path === "/solutions"
-                    ? "solutions"
-                    : "core"
+                : path === "/solutions"
+                  ? "solutions"
+                  : "core"
           }
           symbolOnly
         />

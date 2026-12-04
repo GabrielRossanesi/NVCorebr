@@ -35,15 +35,15 @@ npm run verify
 
 ## Rotas e estrutura
 
-`/` · `/solutions` · `/products` · `/products/hub` · `/products/med` · `/products/lex` · `/projects` · `/about` · `/contact`.
+`/` · `/solutions` · `/products` · `/products/hub` · `/products/med` · `/projects` · `/about` · `/contact`.
 
-Também existem `/robots.txt`, `/sitemap.xml` e 404. Páginas institucionais são pré-renderizadas; contato usa SSR para ler a intenção na URL. `next/link` mantém URL, histórico, prefetch e navegação sem recarregar o documento.
+A URL antiga `/products/lex` responde com redirecionamento permanente para `/products`. Também existem `/robots.txt`, `/sitemap.xml` e 404. Páginas institucionais são pré-renderizadas; contato usa SSR para ler a intenção na URL. `next/link` mantém URL, histórico, prefetch e navegação sem recarregar o documento.
 
 - `app`: rotas, metadata e layouts.
 - `components/nv`: identidade, navegação, diagrama, produtos, contato e movimento.
 - `components/ui`: primitives acessíveis do starter.
 - `lib/content.ts`: produtos, capacidades e estrutura tipada de cases.
-- `public/brand`: 40 SVGs com letras em curvas, regras, licença e preview.
+- `public/brand`: 32 SVGs com letras em curvas, regras, licença e preview.
 - `public/downloads/nv-brand-kit.zip`: pacote de marcas.
 - `docs`: discovery, marca, relatório e evidências de QA.
 
@@ -65,7 +65,7 @@ O botão flutuante aparece em todas as páginas e abre uma conversa com uma saud
 
 ## Conteúdo e analytics
 
-Hub e Med têm `contentStatus: verified-code`, com funções verificadas por pesquisa somente leitura nos repositórios reais. Lex mantém `awaiting-product-details`: o repositório encontrado está vazio. As interfaces reconstruídas usam dados demonstrativos fictícios, identificados na composição. Cases aparecem somente com conteúdo real e `approved: true`. Não são inventados clientes, resultados ou depoimentos.
+As funcionalidades apresentadas do NV Hub e do NV Med foram verificadas nos repositórios dos produtos. As interfaces usam dados demonstrativos identificados na composição. O portfólio web inclui capturas do próprio site da NV Core. Cases de clientes só aparecem com `approved: true`.
 
 Pesquisa e proveniência: [Product Research](docs/PRODUCT-RESEARCH.md). Entrega e QA da V2: [V2 Delivery](docs/V2-DELIVERY.md).
 

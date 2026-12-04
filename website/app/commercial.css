@@ -1,0 +1,225 @@
+.surface-light {
+  --background: #fff;
+  --foreground: #0b111c;
+  --surface: #f8fafc;
+  --muted: #42536a;
+  --border: #cbd5e1;
+  --nv-blue: #20569d;
+  --core: #20569d;
+  color: var(--foreground);
+  background: var(--background);
+}
+
+.surface-light .text-link:hover {
+  color: var(--foreground);
+  border-color: currentColor;
+}
+
+.surface-light .primary {
+  color: #fff;
+  background: #173a6b;
+}
+
+.surface-light .primary:hover {
+  background: #0f2a50;
+}
+
+.surface-light .about-manifesto {
+  background: var(--surface);
+}
+
+.surface-light .process-number {
+  color: var(--nv-blue);
+  border-color: var(--nv-blue);
+}
+
+.surface-light .lifecycle li > span {
+  color: var(--muted);
+}
+
+.surface-navy {
+  background: #0b1524;
+}
+
+.home-services .section-heading,
+.home-differentials .section-heading,
+.web-services .section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px clamp(28px, 6vw, 96px);
+}
+
+.home-services .section-heading .button {
+  margin-top: 24px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.service-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 20px 12px;
+  border-top: 2px solid var(--nv-blue);
+}
+
+.service-grid h3,
+.web-project h3 {
+  font-size: clamp(23px, 2.3vw, 34px);
+}
+
+.service-grid h3 a:hover {
+  color: var(--nv-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.service-grid .text-link {
+  margin-top: auto;
+}
+
+.home-differentials .service-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.home-differentials > .text-link,
+.home-project > .text-link,
+.web-services > .text-link {
+  display: inline-block;
+  margin-top: 28px;
+}
+
+.home-solutions-copy {
+  max-width: 780px;
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.home-solutions-copy h2 {
+  margin-block: 20px 16px;
+}
+
+.home-solutions-copy > .text-link,
+.capability-contact {
+  display: inline-block;
+  margin-top: 16px;
+}
+
+.engineering-studio [data-slot="accordion-content"][data-state="closed"] {
+  display: none;
+}
+
+.engineering-stage {
+  top: calc(var(--site-header-height) + 16px);
+}
+
+.engineering-visual:is(
+    [data-capability="web"],
+    [data-capability="landing-page"]
+  )
+  .engineering-ui,
+.engineering-visual[data-capability="erp"] .engineering-application,
+.engineering-visual[data-capability="api"] .engineering-route {
+  color: var(--nv-blue);
+}
+
+.web-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px clamp(32px, 5vw, 72px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.web-project-media {
+  position: relative;
+  isolation: isolate;
+  padding: 0 9% 4% 0;
+}
+
+.web-project-desktop,
+.web-project-mobile {
+  background: #080e18;
+  border: 1px solid #324964;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgb(11 17 28 / 0.14);
+}
+
+.web-project-mobile {
+  position: absolute;
+  width: 22%;
+  bottom: 0;
+  right: 0;
+  border-radius: 6px;
+}
+
+.web-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.web-project-copy p {
+  margin-block: 16px;
+}
+
+.web-services > .actions {
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.surface-light:has(.projects-opening) .web-services {
+  padding-top: 0;
+}
+
+.project-products .project-index {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+.product-siblings {
+  grid-template-columns: 1fr 2fr;
+}
+
+.product-modules h3:first-child,
+.med-flow h3:first-child {
+  margin-top: 0;
+}
+
+.footer-bottom {
+  grid-template-columns: 1fr auto;
+}
+
+@media (max-width: 1024px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .home-services .section-heading,
+  .home-differentials .section-heading,
+  .web-services .section-heading,
+  .web-project,
+  .home-differentials .service-grid,
+  .project-products .project-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .service-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .product-siblings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

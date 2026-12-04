@@ -115,7 +115,7 @@
 }
 .engineering-visual[data-capability="crm-erp"]
   .engineering-module:nth-of-type(2) {
-  color: var(--lex);
+  color: var(--hub);
 }
 .engineering-visual[data-capability="automation"] .engineering-endpoints {
   color: var(--med);
@@ -691,12 +691,6 @@
   border-radius: 40%;
   transform: rotate(-14deg);
 }
-.scene-lex .scene-plane-back {
-  transform: translate(-5%, 5%);
-}
-.scene-lex .scene-plane-front {
-  transform: translate(5%, -5%);
-}
 .hub-opening,
 .med-opening {
   grid-template-columns: 0.92fr 1.08fr;
@@ -706,16 +700,6 @@
 .hub-opening h1,
 .med-opening h1 {
   font-size: clamp(50px, 5.4vw, 94px);
-}
-.lex-side .product-scene {
-  margin-top: 0;
-}
-.lex-side .scene-canvas {
-  aspect-ratio: 1.35;
-}
-.lex-side .scene-glyph .product-glyph {
-  max-width: none;
-  margin: 0;
 }
 .product-modules {
   display: grid;
@@ -1362,10 +1346,6 @@
 .core-diagram .node-med {
   --node-energy-cycle: 7.1s;
   --node-energy-delay: -3.7s;
-}
-.core-diagram .node-lex {
-  --node-energy-cycle: 6.7s;
-  --node-energy-delay: -2.1s;
 }
 .core-diagram .node-solutions {
   --node-energy-cycle: 7.8s;

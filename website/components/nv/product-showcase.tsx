@@ -28,9 +28,6 @@ export function ProductShowcase() {
               <div>
                 <p>{p.description}</p>
                 <p className="showcase-audience">{p.audience}</p>
-                {p.contentStatus === "prototype" && (
-                  <p className="showcase-audience">Protótipo demonstrativo</p>
-                )}
               </div>
               <Link className="text-link" href={`/products/${p.id}`}>
                 Conheça o {p.name}

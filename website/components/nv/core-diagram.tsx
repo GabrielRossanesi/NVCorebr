@@ -6,7 +6,7 @@ export function CoreDiagram() {
   return (
     <div
       className="core-diagram"
-      aria-label="NV Core conecta NV Hub, NV Med, NV Lex e NV Solutions"
+      aria-label="NV Core conecta NV Hub, NV Med e NV Solutions"
     >
       <div className="diagram-caption">
         <span>O ponto de conexão.</span>
@@ -62,12 +62,11 @@ export function CoreDiagram() {
           </g>
         </g>
         <g className="connector-lines" stroke="#608bbc" strokeOpacity=".6">
-          <path d="M130 198H80V70H28M475 195H560V85H615M310 362V450H100M500 330H595V470H620" />
+          <path d="M130 198H80V70H28M475 195H560V85H615M500 330H595V470H620" />
         </g>
         <g fill="#87b8ff">
           <circle cx="130" cy="198" r="3" />
           <circle cx="475" cy="195" r="3" />
-          <circle cx="310" cy="362" r="3" />
           <circle cx="500" cy="330" r="3" />
         </g>
         <CoreConnectionPulse />
@@ -81,11 +80,6 @@ export function CoreDiagram() {
         <NodeCircuit />
         <span className="node-square" />
         NV Med
-      </Link>
-      <Link href="/products/lex" className="diagram-node node-lex">
-        <NodeCircuit />
-        <span className="node-square" />
-        NV Lex
       </Link>
       <Link href="/solutions" className="diagram-node node-solutions">
         <NodeCircuit />

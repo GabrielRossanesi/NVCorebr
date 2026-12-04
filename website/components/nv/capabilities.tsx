@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { EngineeringVisual } from "./engineering-visual";
 import {
   Accordion,
@@ -8,13 +9,18 @@ import {
   AccordionContent,
 } from "@/components/ui/accordion";
 import { capabilities } from "@/lib/content";
-export function Capabilities() {
-  const [active, setActive] = useState("software");
+const complementaryServices = capabilities.filter(
+  (service) => !("summary" in service) && service.id !== "platforms",
+);
+
+export function Capabilities({ overview = false }: { overview?: boolean }) {
+  const services = overview ? complementaryServices : capabilities;
+  const [active, setActive] = useState<string>(services[0].id);
   const revealActive = useRef(false);
   useEffect(() => {
     const syncHash = () => {
       const id = location.hash.slice(1);
-      if (capabilities.some((c) => c.id === id)) setActive(id);
+      if (services.some((c) => c.id === id)) setActive(id);
     };
     let anchorFrame = 0;
     const frame = requestAnimationFrame(() => {
@@ -23,7 +29,7 @@ export function Capabilities() {
         const id = location.hash.slice(1);
         if (
           document.documentElement.dataset.scrollTarget === "0" &&
-          capabilities.some((c) => c.id === id)
+          services.some((c) => c.id === id)
         ) {
           document
             .getElementById(id)
@@ -37,7 +43,7 @@ export function Capabilities() {
       cancelAnimationFrame(anchorFrame);
       window.removeEventListener("hashchange", syncHash);
     };
-  }, []);
+  }, [services]);
   useEffect(() => {
     document.dispatchEvent(
       new CustomEvent("nv:engineering", { detail: active }),
@@ -65,10 +71,6 @@ export function Capabilities() {
     <div className="engineering-studio">
       <div className="engineering-stage">
         <EngineeringVisual active={active} />
-        <p className="engineering-active" aria-live="polite">
-          <span>EM FOCO</span>
-          {capabilities.find((c) => c.id === active)?.title}
-        </p>
       </div>
       <Accordion
         type="single"
@@ -80,14 +82,19 @@ export function Capabilities() {
         }}
         className="capabilities"
       >
-        {capabilities.map((c) => (
+        {services.map((c) => (
           <AccordionItem key={c.id} id={c.id} value={c.id}>
             <AccordionTrigger className="capability-title">
               <span>{c.title}</span>
-              <small>{c.label}</small>
             </AccordionTrigger>
-            <AccordionContent className="capability-description">
-              {c.description}
+            <AccordionContent forceMount className="capability-description">
+              <p>{c.description}</p>
+              <Link
+                className="text-link capability-contact"
+                href={"/contact?intent=" + c.intent}
+              >
+                {c.action}
+              </Link>
               {active === c.id && (
                 <div className="capability-inline">
                   <EngineeringVisual active={active} />
