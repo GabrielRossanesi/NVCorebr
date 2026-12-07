@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { Brand } from "./brand";
 import { track } from "@/lib/analytics";
+import { observeCoreConnections } from "./core-connection-geometry";
 import { coreConnectionMotion } from "./core-connection-motion";
 export const motion = {
   fast: 0.16,
@@ -28,6 +29,8 @@ export function Motion({ route }: { route: string }) {
     if (path.startsWith("/products/"))
       track("product_view", { product: path.split("/").pop() ?? "" });
     if (path === "/solutions") track("solution_view");
+    const diagram = main.querySelector(".core-diagram");
+    const connections = diagram && observeCoreConnections(diagram);
     let cancelled = false;
     let dispose: undefined | (() => void);
     const frame = requestAnimationFrame(async () => {
@@ -58,6 +61,7 @@ export function Motion({ route }: { route: string }) {
           const { motion: animate, desktop, pointer } = ctx.conditions ?? {};
           const cleanups: (() => void)[] = [];
           main.dataset.motionMode = animate ? "full" : "reduced";
+          connections?.schedule();
           if (!animate) {
             main.dataset.motionTriggers = "0";
             main.dataset.motionTotalTriggers = String(
@@ -79,6 +83,7 @@ export function Motion({ route }: { route: string }) {
             if (layers.length) {
               const intro = gsap.timeline({
                 defaults: { duration: motion.slow, ease: motion.ease },
+                onUpdate: connections?.schedule,
               });
               intro
                 .addLabel("connect")
@@ -90,7 +95,6 @@ export function Motion({ route }: { route: string }) {
                 );
             }
           }
-          const diagram = main.querySelector(".core-diagram");
           const core = diagram?.querySelector(".core-layers");
           const response = diagram?.querySelector(".core-response");
           if (diagram)
@@ -99,10 +103,12 @@ export function Motion({ route }: { route: string }) {
             const xTo = gsap.quickTo(response, "x", {
               duration: 0.55,
               ease: motion.ease,
+              onUpdate: connections?.schedule,
             });
             const yTo = gsap.quickTo(response, "y", {
               duration: 0.55,
               ease: motion.ease,
+              onUpdate: connections?.schedule,
             });
             const move = (event: Event) => {
               const e = event as PointerEvent;
@@ -125,6 +131,7 @@ export function Motion({ route }: { route: string }) {
             gsap.to(core, {
               y: 36,
               ease: "none",
+              onUpdate: connections?.schedule,
               scrollTrigger: {
                 trigger: diagram,
                 start: "top 20%",
@@ -344,6 +351,7 @@ export function Motion({ route }: { route: string }) {
           );
           return () => {
             cleanups.forEach((cleanup) => cleanup());
+            connections?.schedule();
             main.dataset.motionTriggers = "0";
           };
         },
@@ -364,6 +372,7 @@ export function Motion({ route }: { route: string }) {
       cancelled = true;
       cancelAnimationFrame(frame);
       dispose?.();
+      connections?.dispose();
     };
   }, [path, route]);
   return (

@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { monogramPath } from "./brand";
+import {
+  coreConnections,
+  coreLayerTransform,
+} from "./core-connection-geometry";
 import { CoreConnectionPulse } from "./core-connection-pulse";
 import { NodeCircuit } from "./node-circuit";
 export function CoreDiagram() {
@@ -47,19 +51,23 @@ export function CoreDiagram() {
                 className="core-layer"
                 d={monogramPath}
                 fill="none"
-                transform={`translate(${98 + i * 9} ${169 + i * 12}) scale(4.05)`}
+                transform={coreLayerTransform(i)}
                 opacity={1 - i * 0.12}
               />
             ))}
+            {coreConnections.map(({ name, entry }) => (
+              <circle
+                key={name}
+                data-core-anchor={name}
+                cx={entry.x}
+                cy={entry.y}
+                r="3"
+                fill={`var(--${name})`}
+                stroke="#c8ddff"
+                strokeWidth=".75"
+              />
+            ))}
           </g>
-        </g>
-        <g className="connector-lines" stroke="#608bbc" strokeOpacity=".6">
-          <path d="M130 198H80V70H28M475 195H560V85H615M500 330H595V470H620" />
-        </g>
-        <g fill="#87b8ff">
-          <circle cx="130" cy="198" r="3" />
-          <circle cx="475" cy="195" r="3" />
-          <circle cx="500" cy="330" r="3" />
         </g>
         <CoreConnectionPulse />
       </svg>

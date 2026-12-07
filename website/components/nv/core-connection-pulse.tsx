@@ -1,9 +1,7 @@
-// Same circuit geometry as connector-lines, reversed from each origin to Core.
-const connections = [
-  { name: "hub", path: "M28 70H80V198H130", entry: [130, 198] },
-  { name: "med", path: "M615 85H560V195H475", entry: [475, 195] },
-  { name: "solutions", path: "M620 470H595V330H500", entry: [500, 330] },
-] as const;
+import {
+  coreConnectionPath,
+  coreConnections,
+} from "./core-connection-geometry";
 
 const signalLayers = [
   { length: 0.085, width: 6, opacity: 0.045 },
@@ -17,7 +15,7 @@ function SignalTrack({
   entry,
 }: {
   path: string;
-  entry: readonly [number, number];
+  entry: { x: number; y: number };
 }) {
   return (
     <>
@@ -26,8 +24,10 @@ function SignalTrack({
           <path
             key={length}
             d={path}
+            data-connection-path=""
             data-signal-length={length}
-            strokeDasharray="0 1000"
+            pathLength="1"
+            strokeDasharray="0 2"
             strokeWidth={width}
             strokeOpacity={opacity}
             stroke={i === 3 ? "#dfeaff" : undefined}
@@ -36,8 +36,8 @@ function SignalTrack({
       </g>
       <circle
         data-signal-arrival
-        cx={entry[0]}
-        cy={entry[1]}
+        cx={entry.x}
+        cy={entry.y}
         r="3"
         stroke="var(--core)"
         strokeWidth="1"
@@ -52,17 +52,27 @@ function SignalTrack({
 export function CoreConnectionPulse() {
   return (
     <g className="connection-pulses" pointerEvents="none">
-      {connections.map(({ name, path, entry }) => (
-        <g key={name} data-core-signal={name} stroke={`var(--${name})`}>
-          <path
-            className="connection-highlight"
-            d={path}
-            opacity="0"
-            strokeWidth="1.25"
-          />
-          <SignalTrack path={path} entry={entry} />
-        </g>
-      ))}
+      {coreConnections.map(({ name, origin, entry }) => {
+        const path = coreConnectionPath(origin, entry);
+        return (
+          <g key={name} data-core-signal={name} stroke={`var(--${name})`}>
+            <path
+              d={path}
+              data-connection-path=""
+              strokeOpacity=".55"
+              strokeWidth="1.4"
+            />
+            <path
+              className="connection-highlight"
+              d={path}
+              data-connection-path=""
+              opacity="0"
+              strokeWidth="2"
+            />
+            <SignalTrack path={path} entry={entry} />
+          </g>
+        );
+      })}
     </g>
   );
 }

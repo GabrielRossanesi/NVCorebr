@@ -54,7 +54,7 @@ export function coreConnectionMotion(
       const intensity = timing.intensity * (compact ? 0.85 : 1);
       const transmission = timing.orbit + 0.2;
       const end = transmission + timing.travel;
-      const pathLength = paths[0].getTotalLength();
+      // The SVG paths are normalized so a moving endpoint keeps the same pulse progress.
       // A single repeating cycle owns the lap, emission, transmission and arrival.
       const cycle = gsap.timeline({ repeat: -1, repeatDelay: timing.pause });
       cycle
@@ -113,21 +113,21 @@ export function coreConnectionMotion(
         );
       });
       paths.forEach((path) => {
-        const length = Number(path.dataset.signalLength) * pathLength;
+        const length = Number(path.dataset.signalLength);
         cycle.set(
           path,
           {
             attr: {
-              "stroke-dasharray": String(length) + " " + String(pathLength * 2),
+              "stroke-dasharray": `${length} 2`,
             },
           },
           transmission,
         );
         cycle.fromTo(
           path,
-          { attr: { "stroke-dashoffset": length + pathLength * 0.02 } },
+          { attr: { "stroke-dashoffset": length + 0.02 } },
           {
-            attr: { "stroke-dashoffset": length - pathLength },
+            attr: { "stroke-dashoffset": length - 1 },
             duration: timing.travel,
             ease: "none",
             immediateRender: false,
@@ -137,7 +137,7 @@ export function coreConnectionMotion(
         cycle.to(
           path,
           {
-            attr: { "stroke-dashoffset": length - pathLength * 1.1 },
+            attr: { "stroke-dashoffset": length - 1.1 },
             duration: 0.2,
             ease: "none",
           },
