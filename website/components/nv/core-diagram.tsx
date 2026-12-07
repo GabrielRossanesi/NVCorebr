@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BrandMarkPaths, monogramPath } from "./brand";
+import { monogramPath } from "./brand";
 import { CoreConnectionPulse } from "./core-connection-pulse";
 import { NodeCircuit } from "./node-circuit";
 export function CoreDiagram() {
@@ -41,7 +41,7 @@ export function CoreDiagram() {
             strokeWidth=".55"
             strokeLinejoin="round"
           >
-            {[6, 5, 4, 3, 2, 1].map((i) => (
+            {[6, 5, 4, 3, 2, 1, 0].map((i) => (
               <path
                 key={i}
                 className="core-layer"
@@ -51,13 +51,6 @@ export function CoreDiagram() {
                 opacity={1 - i * 0.12}
               />
             ))}
-            <g
-              className="core-layer"
-              transform="translate(86 134) scale(4.05)"
-              stroke="none"
-            >
-              <BrandMarkPaths />
-            </g>
           </g>
         </g>
         <g className="connector-lines" stroke="#608bbc" strokeOpacity=".6">

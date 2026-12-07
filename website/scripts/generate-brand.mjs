@@ -180,7 +180,9 @@ for (const [key, brand] of Object.entries(brands)) {
   );
   await save(
     `og-${version}.jpg`,
-    await sharp(Buffer.from(og)).jpeg({ quality: 88 }).toBuffer(),
+    await sharp(Buffer.from(og))
+      .jpeg({ quality: 92, chromaSubsampling: "4:4:4" })
+      .toBuffer(),
   );
   for (const alias of ["symbol.svg", "reduced.svg"]) {
     await copyFile(new URL("symbol-light.svg", folder), new URL(alias, folder));

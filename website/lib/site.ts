@@ -28,7 +28,7 @@ export function pageMetadata(path: PublicRoute): Metadata {
         : "core";
   const imageAlt = `Identidade visual da NV ${brand[0].toUpperCase()}${brand.slice(1)}`;
   const image = siteOrigin
-    ? new URL(`/brand/${brand}/og-v2.jpg`, siteOrigin).href
+    ? new URL(`/brand/${brand}/og-v3.jpg`, siteOrigin).href
     : undefined;
 
   return {
