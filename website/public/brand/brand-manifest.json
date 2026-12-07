@@ -1,11 +1,15 @@
 {
-  "architecture": "NV Core > Produtos próprios / NV Solutions",
-  "brands": {
-    "core": "#6ba7ff",
-    "solutions": "#afbcce",
-    "hub": "#86aaff",
-    "med": "#65dac5"
+  "version": "v2",
+  "tokens": {
+    "brand-navy": "#08142D",
+    "brand-white": "#FFFFFF",
+    "brand-core": "#1455FF",
+    "brand-hub": "#7950FF",
+    "brand-med": "#00C9B7"
   },
-  "symbols": "Shared diagonal geometry; independent product signals",
-  "wordmarks": "Outlined Space Grotesk; no external font dependency"
+  "geometry": "Mesmo monograma vetorial para Core, Hub e Med.",
+  "themes": {
+    "light": "Arte clara para fundo escuro",
+    "dark": "Arte escura para fundo claro"
+  }
 }

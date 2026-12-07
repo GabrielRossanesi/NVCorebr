@@ -1,3 +1,6 @@
+import Image from "next/image";
+import identity from "@/lib/brand-identity.json";
+
 export type BrandName = "core" | "solutions" | "hub" | "med";
 export const brandNames = {
   core: "Core",
@@ -5,14 +8,64 @@ export const brandNames = {
   hub: "Hub",
   med: "Med",
 };
-export const monogramPath =
-  "M8 52V8h10l26 32V8h10l16 32L86 8h12L76 52H64L54 26v26H44L20 22v30Z";
+const { monogram, brands, version } = identity;
+export const monogramPath = monogram.leading + monogram.accent;
 export const symbolPaths: Record<BrandName, string> = {
   core: monogramPath,
   solutions: "M4 30 29 5h14L18 30l25 25H29ZM63 5h14l25 25-25 25H63l25-25Z",
-  hub: "M8 8h20v20H8ZM78 8h20v20H78ZM43 34h20v20H43ZM28 16h50v4H28ZM16 28h4v18h23v4H16ZM86 28h4v22H63v-4h23Z",
-  med: "M4 37C22 9 32 9 47 30s27 21 55-9v12C74 62 60 48 47 39S22 20 4 49ZM4 17C22-3 36 0 49 17s25 23 53-6v8C75 48 62 36 49 24S22 9 4 26Z",
+  hub: monogramPath,
+  med: monogramPath,
 };
+
+export function BrandMarkPaths({ name = "core" }: { name?: BrandName }) {
+  if (name === "solutions")
+    return <path d={symbolPaths.solutions} fill="currentColor" />;
+  return (
+    <g transform="translate(3 8.7)">
+      <path d={monogram.leading} fill="var(--brand-white)" />
+      <path d={monogram.accent} fill={`var(--brand-${name})`} />
+    </g>
+  );
+}
+
+export function BrandLogo({
+  name = "core",
+  variant = "horizontal",
+  theme = "dark",
+  size = variant === "monogram" ? 48 : 160,
+  className,
+  label = `NV ${brandNames[name]}`,
+}: {
+  name?: Exclude<BrandName, "solutions">;
+  variant?: "horizontal" | "vertical" | "monogram";
+  theme?: "light" | "dark" | "mono-white" | "mono-dark";
+  size?: number;
+  className?: string;
+  label?: string;
+}) {
+  const file = variant === "monogram" ? "symbol" : variant;
+  const artwork = brands[name];
+  const wordWidth = Math.max(artwork.wordmark.width, artwork.tagline.width);
+  const [width, height] = {
+    horizontal: [Math.ceil(112 + wordWidth) + 8, 51],
+    vertical: [Math.ceil(Math.max(monogram.width, wordWidth)) + 8, 101],
+    monogram: [106, 60],
+  }[variant];
+  const suffix =
+    theme === "dark" ? "light" : theme === "light" ? "dark" : theme;
+  return (
+    <Image
+      unoptimized
+      src={`/brand/${name}/${file}-${suffix}.svg?${version}`}
+      alt={label}
+      width={size}
+      height={Math.round((size * height) / width)}
+      className={className}
+      style={{ height: "auto", maxWidth: "100%" }}
+    />
+  );
+}
+
 export function Brand({
   name = "core",
   symbolOnly = false,
@@ -34,13 +87,24 @@ export function Brand({
         fill="currentColor"
         aria-hidden="true"
       >
-        <path d={symbolPaths[name]} />
+        <BrandMarkPaths name={name} />
       </svg>
-      {!symbolOnly && (
-        <span aria-hidden="true" className="brand-wordmark">
-          nv<span>{brandNames[name].toLowerCase()}</span>
-        </span>
-      )}
+      {!symbolOnly &&
+        (name === "solutions" ? (
+          <span aria-hidden="true" className="brand-wordmark">
+            nv<span>{brandNames[name].toLowerCase()}</span>
+          </span>
+        ) : (
+          <span aria-hidden="true" className="brand-wordmark">
+            <svg
+              className="brand-wordmark-outline"
+              viewBox={`0 0 ${brands[name].wordmark.width} 28`}
+              fill="currentColor"
+            >
+              <path d={brands[name].wordmark.path} fillRule="evenodd" />
+            </svg>
+          </span>
+        ))}
     </span>
   );
 }

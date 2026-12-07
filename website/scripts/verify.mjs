@@ -177,7 +177,7 @@ const contrast = (a, b) =>
 const pairs = [
   ["body", "#a1afc3", "#080e18"],
   ["text", "#f1f5fb", "#080e18"],
-  ["Med", "#65dac5", "#0c1a1d"],
+  ["Med", "#00c9b7", "#0c1a1d"],
   ["Light body", "#42536a", "#fffFFF"],
   ["Light link", "#20569d", "#fffFFF"],
   ["Light button", "#ffffff", "#173a6b"],
@@ -193,6 +193,14 @@ const ratios = pairs.map(([label, a, b]) => {
   assert.ok(ratio >= (label === "input border" ? 3 : 4.5), label);
   return { label, ratio: Number(ratio.toFixed(2)) };
 });
+const brandIdentity = JSON.parse(readFileSync("lib/brand-identity.json", "utf8"));
+for (const [key, brand] of Object.entries(brandIdentity.brands)) {
+  const mark = readFileSync(`public/brand/${key}/symbol-light.svg`, "utf8");
+  assert.ok(mark.includes(brandIdentity.monogram.leading));
+  assert.ok(mark.includes(brandIdentity.monogram.accent));
+  assert.ok(mark.includes(`fill="${brand.color}"`));
+  assert.ok(contrast(brand.color, brandIdentity.navy) >= 3, brand.name);
+}
 const chunks = resolve(".next/static/chunks");
 const sizes = readdirSync(chunks)
   .filter((n) => n.endsWith(".js") || n.endsWith(".css"))

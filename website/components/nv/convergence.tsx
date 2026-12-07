@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { monogramPath, symbolPaths } from "./brand";
+import { BrandMarkPaths } from "./brand";
 import { projectCta } from "./cta";
 
 export function Convergence() {
@@ -14,11 +14,9 @@ export function Convergence() {
           </g>
           <g className="convergence-sources">
             <g color="var(--hub)">
-              <path
-                d={symbolPaths.hub}
-                transform="translate(85 70) scale(.45)"
-                fill="currentColor"
-              />
+              <g transform="translate(85 70) scale(.45)">
+                <BrandMarkPaths name="hub" />
+              </g>
               <path
                 data-converge-path=""
                 d="M147 85H300L448 155"
@@ -29,11 +27,9 @@ export function Convergence() {
               </text>
             </g>
             <g color="var(--med)">
-              <path
-                d={symbolPaths.med}
-                transform="translate(940 70) scale(.45)"
-                fill="currentColor"
-              />
+              <g transform="translate(940 70) scale(.45)">
+                <BrandMarkPaths name="med" />
+              </g>
               <path
                 data-converge-path=""
                 d="M933 85H820L672 155"
@@ -44,11 +40,9 @@ export function Convergence() {
               </text>
             </g>
             <g color="var(--solutions)">
-              <path
-                d={symbolPaths.solutions}
-                transform="translate(85 260) scale(.45)"
-                fill="currentColor"
-              />
+              <g transform="translate(85 260) scale(.45)">
+                <BrandMarkPaths name="solutions" />
+              </g>
               <path
                 data-converge-path=""
                 d="M147 275H300L448 195"
@@ -59,8 +53,10 @@ export function Convergence() {
               </text>
             </g>
           </g>
-          <g className="convergence-symbol" fill="var(--nv-blue)">
-            <path d={monogramPath} transform="translate(432 98) scale(2.45)" />
+          <g className="convergence-symbol">
+            <g transform="translate(432 98) scale(2.45)">
+              <BrandMarkPaths />
+            </g>
           </g>
         </svg>
       </div>

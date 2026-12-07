@@ -15,9 +15,11 @@ export const metadata: Metadata = {
   ...pageMetadata("/"),
   metadataBase: siteOrigin ? new URL(siteOrigin) : undefined,
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
-    apple: "/brand/core/app-icon.svg",
+    icon: [
+      { url: "/favicon.ico?v2", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg?v2", type: "image/svg+xml" },
+    ],
+    apple: { url: "/brand/core/icon-180.png?v2", sizes: "180x180" },
   },
   robots: siteOrigin
     ? { index: true, follow: true }

@@ -1,5 +1,5 @@
 import { Motion } from "@/components/nv/motion";
-import { Brand } from "@/components/nv/brand";
+import { BrandLogo } from "@/components/nv/brand";
 import { Ecosystem } from "@/components/nv/ecosystem";
 import { Lifecycle } from "@/components/nv/lifecycle";
 import { Cta } from "@/components/nv/cta";
@@ -16,7 +16,7 @@ export default function About() {
         </div>
         <div className="about-side">
           <div className="about-mark">
-            <Brand symbolOnly />
+            <BrandLogo variant="monogram" size={180} className="brand-symbol" />
           </div>
           <p className="lead">
             Criamos sites e sistemas sob medida pela NV Solutions. Também

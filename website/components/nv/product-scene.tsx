@@ -1,4 +1,4 @@
-import { Brand, monogramPath } from "./brand";
+import { Brand, BrandMarkPaths } from "./brand";
 import type { ProductId } from "@/lib/content";
 import { ProductInterface } from "./product-interface";
 
@@ -33,7 +33,7 @@ export function ProductScene({
         <ProductInterface id={id} />
         <div className="scene-core" data-scene-part="">
           <svg viewBox="0 0 106 60" fill="currentColor">
-            <path d={monogramPath} />
+            <BrandMarkPaths />
           </svg>
           <span>NV CORE</span>
         </div>

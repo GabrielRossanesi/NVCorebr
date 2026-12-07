@@ -20,8 +20,15 @@ export function pageMetadata(path: PublicRoute): Metadata {
   const title = pageTitle(path);
   const { description } = pages[path];
   const url = siteOrigin ? new URL(path, siteOrigin).href : undefined;
+  const brand =
+    path === "/products/hub"
+      ? "hub"
+      : path === "/products/med"
+        ? "med"
+        : "core";
+  const imageAlt = `Identidade visual da NV ${brand[0].toUpperCase()}${brand.slice(1)}`;
   const image = siteOrigin
-    ? new URL("/projects/nv-core-social.jpg", siteOrigin).href
+    ? new URL(`/brand/${brand}/og-v2.jpg`, siteOrigin).href
     : undefined;
 
   return {
@@ -42,7 +49,7 @@ export function pageMetadata(path: PublicRoute): Metadata {
                 url: image,
                 width: 1200,
                 height: 630,
-                alt: "Identidade visual da NV Core",
+                alt: imageAlt,
               },
             ],
           }
@@ -52,9 +59,7 @@ export function pageMetadata(path: PublicRoute): Metadata {
       card: image ? "summary_large_image" : "summary",
       title,
       description,
-      ...(image
-        ? { images: [{ url: image, alt: "Identidade visual da NV Core" }] }
-        : {}),
+      ...(image ? { images: [{ url: image, alt: imageAlt }] } : {}),
     },
   };
 }

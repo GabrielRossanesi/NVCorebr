@@ -1,4 +1,4 @@
-import { monogramPath } from "./brand";
+import { BrandMarkPaths } from "./brand";
 const focus: Record<string, [string, string, string]> = {
   software: ["TELAS", "PROCESSOS", "REGISTROS"],
   "crm-erp": ["CLIENTES", "OPORTUNIDADES", "HISTÓRICO"],
@@ -160,7 +160,9 @@ export function EngineeringVisual({
           <path d="M56 229h12M56 239h12" />
         </g>
         <g className="engineering-core" fill="currentColor">
-          <path d={monogramPath} transform="translate(255 420) scale(.85)" />
+          <g transform="translate(255 412) scale(.85)">
+            <BrandMarkPaths />
+          </g>
         </g>
       </svg>
     </figure>

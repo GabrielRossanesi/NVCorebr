@@ -16,7 +16,7 @@ export const organizationSchema = serialize({
   description: pages["/"].description,
   ...(siteOrigin && {
     url: siteOrigin,
-    logo: `${siteOrigin}/brand/core/app-icon.svg`,
+    logo: `${siteOrigin}/brand/core/icon-512.png?v2`,
   }),
 });
 

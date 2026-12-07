@@ -32,10 +32,15 @@
   --muted: #a1afc3;
   --border: #263448;
   --nv-blue: #6ba7ff;
-  --core: #6ba7ff;
+  --brand-core: #1455ff;
+  --brand-hub: #7950ff;
+  --brand-med: #00c9b7;
+  --brand-navy: #08142d;
+  --brand-white: #fff;
+  --core: var(--brand-core);
   --solutions: #afbcce;
-  --hub: #86aaff;
-  --med: #65dac5;
+  --hub: var(--brand-hub);
+  --med: var(--brand-med);
   --space-page: clamp(24px, 5vw, 96px);
   --radius: 4px;
   --motion-fast: 160ms;
@@ -169,6 +174,12 @@ svg {
   font-weight: 400;
   letter-spacing: -0.06em;
   margin-left: 3px;
+}
+.brand-wordmark-outline {
+  display: block;
+  width: auto;
+  height: .69em;
+  color: var(--brand-white);
 }
 .brand-hub {
   --core: var(--hub);

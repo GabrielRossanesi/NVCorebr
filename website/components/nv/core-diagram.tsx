@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { monogramPath } from "./brand";
+import { BrandMarkPaths, monogramPath } from "./brand";
 import { CoreConnectionPulse } from "./core-connection-pulse";
 import { NodeCircuit } from "./node-circuit";
 export function CoreDiagram() {
@@ -27,10 +27,6 @@ export function CoreDiagram() {
             <stop offset=".5" stopColor="#4c8bff" />
             <stop offset="1" stopColor="#163963" />
           </linearGradient>
-          <linearGradient id="core-fill" x1="0" y1="0" x2="0" y2="60">
-            <stop stopColor="#2561b5" stopOpacity=".15" />
-            <stop offset="1" stopColor="#102745" stopOpacity=".05" />
-          </linearGradient>
         </defs>
         <g className="construction-grid" stroke="#7f9ec3" strokeOpacity=".13">
           <path d="M0 120H640M0 260H640M0 400H640M100 0V520M320 0V520M540 0V520" />
@@ -45,16 +41,23 @@ export function CoreDiagram() {
             strokeWidth=".55"
             strokeLinejoin="round"
           >
-            {[6, 5, 4, 3, 2, 1, 0].map((i) => (
+            {[6, 5, 4, 3, 2, 1].map((i) => (
               <path
                 key={i}
                 className="core-layer"
                 d={monogramPath}
-                fill={i === 0 ? "url(#core-fill)" : "none"}
-                transform={`translate(${86 + i * 9} ${134 + i * 12}) scale(4.05)`}
+                fill="none"
+                transform={`translate(${98 + i * 9} ${169 + i * 12}) scale(4.05)`}
                 opacity={1 - i * 0.12}
               />
             ))}
+            <g
+              className="core-layer"
+              transform="translate(86 134) scale(4.05)"
+              stroke="none"
+            >
+              <BrandMarkPaths />
+            </g>
           </g>
         </g>
         <g className="connector-lines" stroke="#608bbc" strokeOpacity=".6">

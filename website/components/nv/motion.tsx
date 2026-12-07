@@ -313,13 +313,13 @@ export function Motion({ route }: { route: string }) {
           if (changed && !transitionPlayed && overlay.current) {
             transitionPlayed = true;
             const colors: Record<string, string> = {
-              hub: "#86aaff",
-              med: "#65dac5",
+              hub: "var(--brand-hub)",
+              med: "var(--brand-med)",
               solutions: "#afbcce",
             };
             overlay.current.style.setProperty(
               "--transition-accent",
-              colors[path.split("/").pop() ?? ""] ?? "#6ba7ff",
+              colors[path.split("/").pop() ?? ""] ?? "var(--brand-core)",
             );
             gsap.fromTo(
               overlay.current,
