@@ -30,7 +30,7 @@ export const pages = {
   "/projects": {
     title: "Portfólio de sites e sistemas",
     description:
-      "Veja o site institucional da NV Core no computador e no celular e conheça as interfaces dos produtos NV Hub e NV Med.",
+      "Conheça o portfólio de sites institucionais, landing pages e sistemas desenvolvidos pela NV Core e explore os produtos NV Hub e NV Med.",
   },
   "/about": {
     title: "Sobre a NV Core | Empresa de desenvolvimento de software",

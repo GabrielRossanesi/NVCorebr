@@ -1,66 +1,49 @@
-import { Motion } from "@/components/nv/motion";
-import Link from "next/link";
-import { Brand } from "@/components/nv/brand";
-import { ProductScene } from "@/components/nv/product-scene";
-import { WebProject } from "@/components/nv/web-project";
 import { Cta } from "@/components/nv/cta";
-import { caseStudies, products } from "@/lib/content";
+import { Motion } from "@/components/nv/motion";
+import { PortfolioFilter } from "@/components/nv/portfolio-filter";
+import { PortfolioProjectView } from "@/components/nv/portfolio-project";
+import {
+  portfolioCategories,
+  portfolioProjects,
+  projectAnchor,
+  type PortfolioCategory,
+} from "@/lib/portfolio";
 import { pageMetadata } from "@/lib/site";
+import "../portfolio.css";
 
 export const metadata = pageMetadata("/projects");
 
 export default function Projects() {
-  const cases = caseStudies.filter((project) => project.approved);
+  const categories = (Object.keys(portfolioCategories) as PortfolioCategory[])
+    .filter((id) => portfolioProjects.some(({ category }) => category === id))
+    .map((id) => ({ id, label: portfolioCategories[id] }));
+  const entries = portfolioProjects.map(({ slug, category }) => ({
+    id: projectAnchor(slug),
+    slug,
+    category,
+  }));
+
   return (
     <main id="main" tabIndex={-1}>
-      <div className="surface-light">
-        <section className="wrap page-opening projects-opening">
-          <h1>Portfólio de sites e sistemas</h1>
-        </section>
-        <section className="section wrap web-services">
-          <h2>Desenvolvimento web</h2>
-          <WebProject />
-          {cases.map((project) => (
-            <article key={project.slug} className="published-case">
-              <h3>{project.title}</h3>
-              <dl>
-                <dt>Desafio</dt>
-                <dd>{project.challenge}</dd>
-                <dt>Solução</dt>
-                <dd>{project.solution}</dd>
-                <dt>Resultado</dt>
-                <dd>{project.result}</dd>
-              </dl>
-            </article>
-          ))}
-          <Link className="text-link" href="/solutions#web">
-            Conhecer o serviço de criação de sites
-          </Link>
-        </section>
-      </div>
-      <section className="section wrap project-products">
-        <h2>Produtos próprios</h2>
-        <div className="project-index">
-          {products.map((product) => (
-            <Link
-              className={`project-entry theme-${product.id}`}
-              key={product.id}
-              href={`/products/${product.id}`}
-            >
-              <div className="project-visual">
-                <ProductScene id={product.id} compact />
-              </div>
-              <div className="project-caption">
-                <h3>
-                  <Brand name={product.id} />
-                </h3>
-                <span>{product.category}</span>
-              </div>
-            </Link>
-          ))}
+      <section className="surface-light" aria-labelledby="portfolio-title">
+        <div className="wrap portfolio-opening">
+          <h1 id="portfolio-title">Portfólio de projetos</h1>
+          <p>Sites, landing pages e sistemas desenvolvidos pela NV Core.</p>
         </div>
       </section>
-      <Cta />
+      <PortfolioFilter entries={entries} categories={categories}>
+        {portfolioProjects.map((project, index) => (
+          <PortfolioProjectView
+            project={project}
+            priority={index === 0}
+            key={project.slug}
+          />
+        ))}
+      </PortfolioFilter>
+      <Cta
+        title="Seu próximo projeto começa aqui."
+        description="Desenvolvemos sites, landing pages, sistemas e soluções digitais sob medida para o seu negócio."
+      />
       <Motion route="/projects" />
     </main>
   );

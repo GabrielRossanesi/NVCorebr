@@ -4,10 +4,11 @@ import { CoreDiagram } from "@/components/nv/core-diagram";
 import { ProductShowcase } from "@/components/nv/product-showcase";
 import { Capabilities } from "@/components/nv/capabilities";
 import { Convergence } from "@/components/nv/convergence";
-import { WebProject } from "@/components/nv/web-project";
+import { HomePortfolio } from "@/components/nv/home-portfolio";
 import { Brand } from "@/components/nv/brand";
 import { primaryServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
+import "./portfolio.css";
 
 export const metadata = pageMetadata("/");
 
@@ -82,15 +83,7 @@ export default function Home() {
           <Capabilities overview />
         </section>
       </div>
-      <div className="surface-light">
-        <section className="section wrap home-project">
-          <h2>Portfólio</h2>
-          <WebProject showSiteLink={false} />
-          <Link className="text-link" href="/projects">
-            Ver portfólio
-          </Link>
-        </section>
-      </div>
+      <HomePortfolio />
       <section className="section wrap home-products">
         <div className="section-heading">
           <h2>Nossos produtos</h2>

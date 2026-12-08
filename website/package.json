@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",
     "verify:tracking": "node scripts/verify-tracking.mjs",
+    "portfolio": "node scripts/portfolio.mjs",
     "format": "prettier --write app components/nv lib scripts/verify.mjs"
   },
   "dependencies": {

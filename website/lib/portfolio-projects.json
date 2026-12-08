@@ -1,0 +1,461 @@
+[
+  {
+    "slug": "mmprotect",
+    "name": "MM Protect Corretora de Seguros",
+    "brandName": "MM Protect",
+    "category": "landing",
+    "description": "Página dedicada ao seguro auto. Apresenta tipos de cobertura e conduz o visitante ao pedido de cotação pelo WhatsApp.",
+    "productionUrl": "https://mmprotect.vercel.app/",
+    "logo": "/projects/mmprotect/logo.svg",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/mmprotect/desktop.webp",
+        "alt": "Página de seguro auto da MM Protect com apresentação das coberturas e chamada de cotação"
+      },
+      "mobile": {
+        "src": "/projects/mmprotect/mobile.webp",
+        "alt": "Página de seguro auto da MM Protect no celular com chamada para cotação"
+      }
+    },
+    "features": [
+      "Apresentação de coberturas",
+      "Perguntas frequentes",
+      "Cotação pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 10,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "moralessolucoes",
+    "name": "Site institucional da Morales Soluções",
+    "brandName": "Morales Soluções",
+    "category": "sites",
+    "description": "Site que apresenta os serviços de tráfego pago, social media e tecnologia da Morales Soluções, com páginas dedicadas para cada área e acesso direto à equipe.",
+    "productionUrl": "https://moralessolucoes.vercel.app/",
+    "logo": "/projects/moralessolucoes/logo.webp",
+    "logoOnDark": "/projects/moralessolucoes/logo-light.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/moralessolucoes/desktop.webp",
+        "alt": "Site da Morales Soluções com apresentação das três frentes de serviço"
+      },
+      "mobile": {
+        "src": "/projects/moralessolucoes/mobile.webp",
+        "alt": "Apresentação da Morales Soluções no celular com acesso aos serviços"
+      }
+    },
+    "features": [
+      "Páginas de serviços",
+      "Perguntas frequentes",
+      "Contato pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 20,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "claudiacarlini",
+    "name": "Cláudia Carlini Consultoria Imobiliária",
+    "brandName": "Cláudia Carlini",
+    "category": "sites",
+    "description": "Site de consultoria imobiliária para quem procura lançamentos e empreendimentos em Campinas. O catálogo permite explorar as opções e entrar em contato sobre um imóvel.",
+    "productionUrl": "https://claudiacarlini.vercel.app/",
+    "logo": "/projects/claudiacarlini/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/claudiacarlini/desktop.webp",
+        "alt": "Site de Cláudia Carlini com apresentação de empreendimentos em Campinas"
+      },
+      "mobile": {
+        "src": "/projects/claudiacarlini/mobile.webp",
+        "alt": "Versão mobile da consultoria imobiliária Cláudia Carlini"
+      }
+    },
+    "features": [
+      "Catálogo de empreendimentos",
+      "Busca de imóveis",
+      "Páginas de detalhes"
+    ],
+    "projectType": "client",
+    "displayOrder": 30,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08",
+    "logoBackground": "dark"
+  },
+  {
+    "slug": "jsvenezianas",
+    "name": "Site da JS Venezianas",
+    "brandName": "JS Venezianas",
+    "category": "sites",
+    "description": "Site para a empresa de manutenção, automação e higienização de venezianas. A galeria mostra exemplos de aplicação e a navegação leva aos serviços e ao pedido de orçamento.",
+    "productionUrl": "https://www.jsvenezianas.com.br/",
+    "logo": "/projects/jsvenezianas/logo-scroll.webp",
+    "logoOnDark": "/projects/jsvenezianas/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/jsvenezianas/desktop.webp",
+        "alt": "Site da JS Venezianas com chamada para conhecer os serviços e solicitar avaliação"
+      },
+      "mobile": {
+        "src": "/projects/jsvenezianas/mobile.webp",
+        "alt": "Site da JS Venezianas no celular com navegação compacta e chamada de orçamento"
+      }
+    },
+    "features": [
+      "Páginas de serviços",
+      "Galeria de trabalhos",
+      "Pedido de orçamento"
+    ],
+    "projectType": "client",
+    "displayOrder": 40,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "persiflex",
+    "name": "Site da Persiflex",
+    "brandName": "Persiflex",
+    "category": "sites",
+    "description": "Apresentação dos modelos de persianas sob medida e dos serviços de instalação e manutenção. O visitante pode explorar soluções para diferentes ambientes e pedir um orçamento.",
+    "productionUrl": "https://www.persiflexvenezianas.com.br/",
+    "logo": "/projects/persiflex/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/persiflex/desktop.webp",
+        "alt": "Site da Persiflex com apresentação de persianas sob medida para ambientes residenciais e comerciais"
+      },
+      "mobile": {
+        "src": "/projects/persiflex/mobile.webp",
+        "alt": "Versão mobile da Persiflex com acesso aos serviços e pedido de orçamento"
+      }
+    },
+    "features": [
+      "Catálogo de modelos",
+      "Soluções por ambiente",
+      "Orçamento pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 50,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "venezianascanaa",
+    "name": "Venezianas Canaã",
+    "brandName": "Venezianas Canaã",
+    "category": "landing",
+    "description": "Página de manutenção e conserto de venezianas. Explica os sinais que pedem reparo e permite enviar fotos do problema para iniciar o atendimento.",
+    "productionUrl": "https://www.venezianascanaa.com.br/",
+    "logo": "/projects/venezianascanaa/logo-scroll.webp",
+    "logoOnDark": "/projects/venezianascanaa/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/venezianascanaa/desktop.webp",
+        "alt": "Página da Venezianas Canaã com chamada para avaliação e acesso aos problemas atendidos"
+      },
+      "mobile": {
+        "src": "/projects/venezianascanaa/mobile.webp",
+        "alt": "Página da Venezianas Canaã no celular com botão de solicitação de atendimento"
+      }
+    },
+    "features": [
+      "Sinais de manutenção",
+      "Etapas do atendimento",
+      "Envio de fotos pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 60,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "venezianasgraciosa",
+    "name": "Venezianas Graciosa",
+    "brandName": "Venezianas Graciosa",
+    "category": "landing",
+    "description": "Página para divulgar manutenção e instalação de venezianas residenciais em Curitiba. Vídeos mostram exemplos de funcionamento e o contato recebe fotos para uma avaliação inicial.",
+    "productionUrl": "https://www.venezianasgraciosa.com.br/",
+    "logo": "/projects/venezianasgraciosa/logo-scroll.webp",
+    "logoOnDark": "/projects/venezianasgraciosa/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/venezianasgraciosa/desktop.webp",
+        "alt": "Página da Venezianas Graciosa com apresentação de manutenção e instalação de venezianas"
+      },
+      "mobile": {
+        "src": "/projects/venezianasgraciosa/mobile.webp",
+        "alt": "Página da Venezianas Graciosa no celular com chamada para enviar fotos"
+      }
+    },
+    "features": [
+      "Vídeos de demonstração",
+      "Galeria de aplicações",
+      "Avaliação pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 70,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "venezianascuritiba",
+    "name": "Venezianas Curitiba",
+    "brandName": "Venezianas Curitiba",
+    "category": "landing",
+    "description": "Página de serviços de instalação, manutenção e reparo de venezianas e persianas. Reúne vídeos, perguntas frequentes e um canal direto para solicitar atendimento.",
+    "productionUrl": "https://www.venezianascuritiba.com.br/",
+    "logo": "/projects/venezianascuritiba/logo-hero.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/venezianascuritiba/desktop.webp",
+        "alt": "Página da Venezianas Curitiba com apresentação dos serviços de manutenção e instalação"
+      },
+      "mobile": {
+        "src": "/projects/venezianascuritiba/mobile.webp",
+        "alt": "Versão mobile da Venezianas Curitiba com botão de atendimento e acesso aos serviços"
+      }
+    },
+    "features": [
+      "Apresentação de serviços",
+      "Vídeos",
+      "Atendimento pelo WhatsApp"
+    ],
+    "projectType": "client",
+    "displayOrder": 80,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08",
+    "logoBackground": "dark"
+  },
+  {
+    "slug": "btfgroup-portifolio",
+    "name": "Portfólio institucional da BTF Group",
+    "brandName": "BTF Group",
+    "category": "sites",
+    "description": "Apresentação editorial da BTF Group e de seu trabalho em comunicação, oratória e argumentação. A experiência combina vídeos, perfis de especialistas e áreas de atuação.",
+    "productionUrl": "https://btfgroup-portifolio.vercel.app/",
+    "logo": "/projects/btfgroup-portifolio/logo.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/btfgroup-portifolio/desktop.webp",
+        "alt": "Portfólio da BTF Group com apresentação visual de desenvolvimento profissional"
+      },
+      "mobile": {
+        "src": "/projects/btfgroup-portifolio/mobile.webp",
+        "alt": "Abertura do portfólio da BTF Group em tela de celular"
+      }
+    },
+    "features": ["Apresentação editorial", "Vídeos", "Perfis de especialistas"],
+    "projectType": "client",
+    "displayOrder": 90,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08",
+    "logoBackground": "dark"
+  },
+  {
+    "slug": "thepoweragency",
+    "name": "Site da The Power Agency",
+    "brandName": "The Power Agency",
+    "category": "sites",
+    "description": "Site da agência de marketing estratégico em inglês e português. Apresenta o método de trabalho, as áreas de atuação e as fundadoras.",
+    "productionUrl": "https://www.thepoweragency.digital/",
+    "logo": "/projects/thepoweragency/logo-dark.webp",
+    "logoOnDark": "/projects/thepoweragency/logo-light.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/thepoweragency/desktop.webp",
+        "alt": "Site da The Power Agency com apresentação da agência e acesso ao método de trabalho"
+      },
+      "mobile": {
+        "src": "/projects/thepoweragency/mobile.webp",
+        "alt": "Site da The Power Agency no celular com abertura e navegação"
+      }
+    },
+    "features": ["Seleção de idioma", "Apresentação do método", "Contato"],
+    "projectType": "client",
+    "displayOrder": 100,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "trajanoeferroadvogados",
+    "name": "Trajano e Ferro Advogados",
+    "brandName": "Trajano e Ferro Advogados",
+    "category": "sites",
+    "description": "Site institucional que organiza a apresentação do escritório, suas áreas de atuação e os canais para falar com a equipe jurídica.",
+    "productionUrl": "https://www.trajanoeferro.com.br/",
+    "logo": "/projects/trajanoeferroadvogados/logo.svg",
+    "logoOnDark": "/projects/trajanoeferroadvogados/logo-light.svg",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/trajanoeferroadvogados/desktop.webp",
+        "alt": "Página inicial do escritório Trajano e Ferro com apresentação da advocacia consultiva"
+      },
+      "mobile": {
+        "src": "/projects/trajanoeferroadvogados/mobile.webp",
+        "alt": "Versão mobile do site Trajano e Ferro com navegação e acesso ao contato"
+      }
+    },
+    "features": ["Áreas de atuação", "Apresentação do escritório", "Contato"],
+    "projectType": "client",
+    "displayOrder": 110,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "diproposito",
+    "name": "Di Propósito Gastrobar e Adega",
+    "brandName": "Di Propósito",
+    "category": "landing",
+    "description": "Página do gastrobar no Itaim Paulista com cardápio, programação, informações para eventos e canais de reserva e delivery.",
+    "productionUrl": "https://www.dipropositogastrobar.com.br/",
+    "logo": "/projects/diproposito/logo.webp",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/diproposito/desktop.webp",
+        "alt": "Página do Di Propósito Gastrobar com acesso a cardápio, eventos e reservas"
+      },
+      "mobile": {
+        "src": "/projects/diproposito/mobile.webp",
+        "alt": "Página do Di Propósito no celular com atalhos para consultar o cardápio e reservar"
+      }
+    },
+    "features": ["Cardápio", "Informações para eventos", "Reservas"],
+    "projectType": "client",
+    "displayOrder": 120,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": true,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08",
+    "logoBackground": "dark"
+  },
+  {
+    "slug": "nv-core",
+    "name": "Site institucional da NV Core",
+    "brandName": "NV Core",
+    "category": "sites",
+    "description": "O site apresenta os serviços da NV Core e seus produtos próprios. A navegação conecta as áreas do ecossistema e leva o visitante ao fluxo de orçamento pelo WhatsApp.",
+    "productionUrl": "https://www.nvcore.com.br/",
+    "href": "/",
+    "logo": "/brand/core/horizontal-dark.svg",
+    "logoOnDark": "/brand/core/horizontal-light.svg",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/nv-core/desktop.webp",
+        "alt": "Página inicial da NV Core no computador, com o monograma conectado aos produtos e serviços"
+      },
+      "mobile": {
+        "src": "/projects/nv-core/mobile.webp",
+        "alt": "Página inicial da NV Core no celular, com o título e os links de navegação"
+      }
+    },
+    "features": [
+      "Design responsivo",
+      "Animações GSAP",
+      "Orçamento pelo WhatsApp"
+    ],
+    "projectType": "own-site",
+    "displayOrder": 130,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": false,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "nv-hub",
+    "name": "NV Hub",
+    "brandName": "NV Hub",
+    "category": "systems",
+    "description": "Plataforma de gestão para agências, consultorias e empresas de serviços. Reúne o cadastro de clientes e o planejamento das tarefas da equipe.",
+    "href": "/products/hub",
+    "logo": "/brand/hub/horizontal-dark.svg",
+    "logoOnDark": "/brand/hub/horizontal-light.svg",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/nv-hub/desktop.webp",
+        "alt": "Lista de tarefas do NV Hub no computador, em um ambiente com dados fictícios"
+      },
+      "mobile": {
+        "src": "/projects/nv-hub/mobile.webp",
+        "alt": "Tarefas do NV Hub dispostas em uma lista no celular, com dados fictícios"
+      }
+    },
+    "features": ["Cadastro de clientes", "Planejamento de tarefas"],
+    "projectType": "product",
+    "displayOrder": 140,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": false,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  },
+  {
+    "slug": "nv-med",
+    "name": "NV Med",
+    "brandName": "NV Med",
+    "category": "systems",
+    "description": "Sistema de gestão de escalas médicas que organiza plantões por unidade e setor. A equipe acompanha vagas, cobertura dos turnos e documentação profissional.",
+    "href": "/products/med",
+    "logo": "/brand/med/horizontal-dark.svg",
+    "logoOnDark": "/brand/med/horizontal-light.svg",
+    "screenshots": {
+      "desktop": {
+        "src": "/projects/nv-med/desktop.webp",
+        "alt": "Escala semanal do NV Med com plantões diurnos e noturnos de uma unidade fictícia"
+      },
+      "mobile": {
+        "src": "/projects/nv-med/mobile.webp",
+        "alt": "Escala diária do NV Med no celular com plantões e postos sem médico em uma unidade fictícia"
+      }
+    },
+    "features": [
+      "Escalas por unidade e setor",
+      "Cobertura de plantões",
+      "Documentação médica"
+    ],
+    "projectType": "product",
+    "displayOrder": 150,
+    "active": true,
+    "approved": true,
+    "showOnHomepage": false,
+    "showOnPortfolio": true,
+    "lastCaptureAt": "2026-12-08"
+  }
+]

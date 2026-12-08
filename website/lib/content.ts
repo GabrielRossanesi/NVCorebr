@@ -137,15 +137,3 @@ export const processSteps = [
       "Preparamos a solução para uso e alinhamos os próximos ajustes com a empresa.",
   },
 ];
-
-export interface CaseStudy {
-  slug: string;
-  title: string;
-  client?: string;
-  challenge: string;
-  solution: string;
-  technologies: string[];
-  result: string;
-  approved: boolean;
-}
-export const caseStudies: CaseStudy[] = []; // Publish only verified, approved content.
