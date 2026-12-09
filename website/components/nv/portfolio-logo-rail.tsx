@@ -2,19 +2,27 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 type Logo = {
   href: string;
   name: string;
   src: string;
-  mono?: string;
   background?: "dark";
 };
 
 const pixelsPerSecond = 34;
 
-export function PortfolioLogoRail({ logos }: { logos: Logo[] }) {
+export function PortfolioLogoRail({
+  logos,
+  heading,
+  action,
+}: {
+  logos: Logo[];
+  heading: ReactNode;
+  action: ReactNode;
+}) {
   const railId = useId();
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -40,12 +48,17 @@ export function PortfolioLogoRail({ logos }: { logos: Logo[] }) {
       media.add("(prefers-reduced-motion: no-preference)", () => {
         let width = 0;
         let intersecting = false;
-        let hovered = false;
-        let focused = false;
+        let prepared = false;
+        let activeMedia = true;
+        const active = document.activeElement;
+        let keyboardFocus =
+          active instanceof HTMLElement &&
+          group.contains(active) &&
+          active.matches(":focus-visible");
         let loop: ReturnType<typeof gsap.to> | undefined;
         function refresh() {
           loop?.paused(
-            pauseRequested.current || hovered || focused || !intersecting,
+            pauseRequested.current || keyboardFocus || !intersecting,
           );
         }
         function show(link: HTMLElement) {
@@ -80,53 +93,71 @@ export function PortfolioLogoRail({ logos }: { logos: Logo[] }) {
             )
             .progress(progress);
           const currentLink = document.activeElement;
-          if (currentLink instanceof HTMLElement && group.contains(currentLink))
+          if (
+            keyboardFocus &&
+            currentLink instanceof HTMLElement &&
+            group.contains(currentLink)
+          )
             show(currentLink);
           refresh();
         }
-        function enter(event: PointerEvent) {
-          if (event.pointerType !== "touch") hovered = true;
+        function focusIn(event: FocusEvent) {
+          const link = event.target;
+          keyboardFocus =
+            link instanceof HTMLElement &&
+            group.contains(link) &&
+            link.matches(":focus-visible");
+          refresh();
+          if (keyboardFocus && link instanceof HTMLElement) show(link);
+        }
+        function focusOut(event: FocusEvent) {
+          if (
+            event.relatedTarget instanceof Node &&
+            group.contains(event.relatedTarget)
+          )
+            return;
+          keyboardFocus = false;
           refresh();
         }
-        function leave() {
-          hovered = false;
-          refresh();
-        }
-        function focusIn(event: globalThis.FocusEvent) {
-          focused = true;
-          refresh();
-          if (event.target instanceof HTMLElement) show(event.target);
-        }
-        function focusOut(event: globalThis.FocusEvent) {
-          focused = viewportElement.contains(
-            event.relatedTarget as Node | null,
-          );
-          refresh();
-        }
+        const resize = new ResizeObserver(measure);
         const observer = new IntersectionObserver(([entry]) => {
           intersecting = entry.isIntersecting;
+          if (intersecting && !prepared) {
+            prepared = true;
+            // A translated copy may remain outside the browser's lazy-loading range.
+            const images = Array.from(line.querySelectorAll("img"));
+            void Promise.all(
+              images.map((image) => {
+                image.loading = "eager";
+                return image.decode();
+              }),
+            ).then(
+              () => {
+                if (!activeMedia) return;
+                viewportElement.dataset.moving = "true";
+                setCanMove(true);
+                measure();
+                resize.observe(group);
+              },
+              () => {
+                // Keep the static, scrollable row available if an asset fails.
+              },
+            );
+          }
           refresh();
         });
-        const resize = new ResizeObserver(measure);
         playback.current = refresh;
-        viewportElement.dataset.moving = "true";
-        setCanMove(true);
-        measure();
         observer.observe(viewportElement);
-        resize.observe(group);
-        viewportElement.addEventListener("pointerenter", enter);
-        viewportElement.addEventListener("pointerleave", leave);
         viewportElement.addEventListener("focusin", focusIn);
         viewportElement.addEventListener("focusout", focusOut);
         return () => {
+          activeMedia = false;
           loop?.revert();
           resize.disconnect();
           observer.disconnect();
           delete viewportElement.dataset.moving;
           playback.current = null;
           setCanMove(false);
-          viewportElement.removeEventListener("pointerenter", enter);
-          viewportElement.removeEventListener("pointerleave", leave);
           viewportElement.removeEventListener("focusin", focusIn);
           viewportElement.removeEventListener("focusout", focusOut);
         };
@@ -146,36 +177,28 @@ export function PortfolioLogoRail({ logos }: { logos: Logo[] }) {
   }
 
   function renderLogos(copy: boolean) {
-    return logos.map(({ name, src, mono, href, background }) => (
+    return logos.map(({ name, src, href, background }) => (
       <li key={href}>
         <Link
           href={href}
           className="portfolio-rail-link"
-          data-logo-background={background}
           aria-label={copy ? undefined : `Ver projeto de ${name}`}
           tabIndex={copy ? -1 : undefined}
           onPointerDown={copy ? (event) => event.preventDefault() : undefined}
         >
-          {mono && (
+          <span
+            className="portfolio-rail-mark"
+            data-logo-background={background}
+          >
             <Image
-              src={mono}
+              src={src}
               alt=""
-              width={152}
-              height={56}
+              width={176}
+              height={60}
               unoptimized
-              className="portfolio-rail-mono"
               draggable={false}
             />
-          )}
-          <Image
-            src={src}
-            alt=""
-            width={152}
-            height={56}
-            unoptimized
-            className={mono ? "portfolio-rail-color" : "portfolio-rail-filter"}
-            draggable={false}
-          />
+          </span>
         </Link>
       </li>
     ));
@@ -187,35 +210,52 @@ export function PortfolioLogoRail({ logos }: { logos: Logo[] }) {
         canLoop ? "portfolio-rail portfolio-rail-loop" : "portfolio-rail"
       }
     >
-      <div ref={viewport} className="portfolio-rail-window" id={railId}>
-        <div ref={track} className="portfolio-rail-track">
-          <ul
-            ref={original}
-            className="portfolio-rail-group"
-            aria-label="Marcas no portfólio"
-          >
-            {renderLogos(false)}
-          </ul>
+      <div className="home-portfolio-heading">
+        {heading}
+        <div className="home-portfolio-actions">
+          {action}
           {canLoop && (
-            <ul
-              className="portfolio-rail-group portfolio-rail-copy"
-              aria-hidden="true"
+            <button
+              className="portfolio-rail-control"
+              data-ready={canMove ? "" : undefined}
+              type="button"
+              aria-controls={railId}
+              aria-label={
+                paused
+                  ? "Retomar animação das marcas"
+                  : "Pausar animação das marcas"
+              }
+              onClick={togglePause}
             >
-              {renderLogos(true)}
-            </ul>
+              {paused ? (
+                <Play aria-hidden="true" />
+              ) : (
+                <Pause aria-hidden="true" />
+              )}
+            </button>
           )}
         </div>
       </div>
-      {canLoop && (
-        <button
-          className="portfolio-rail-pause"
-          data-ready={canMove ? "" : undefined}
-          type="button"
-          aria-controls={railId}
-          onClick={togglePause}
-        >
-          {paused ? "Retomar movimento" : "Pausar movimento"}
-        </button>
+      {logos.length > 0 && (
+        <div ref={viewport} className="portfolio-rail-window" id={railId}>
+          <div ref={track} className="portfolio-rail-track">
+            <ul
+              ref={original}
+              className="portfolio-rail-group"
+              aria-label="Marcas no portfólio"
+            >
+              {renderLogos(false)}
+            </ul>
+            {canLoop && (
+              <ul
+                className="portfolio-rail-group portfolio-rail-copy"
+                aria-hidden="true"
+              >
+                {renderLogos(true)}
+              </ul>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );

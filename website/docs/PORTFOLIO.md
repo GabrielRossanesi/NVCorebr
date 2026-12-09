@@ -25,7 +25,7 @@ Para capturar, disponibilize Playwright e Chromium. Uma instalação local sem a
 ## Fluxo para adicionar um case
 
 1. Confirme a autoria, o domínio, o estado do projeto e a aprovação de inclusão. Antes da aprovação, trabalhe com o esqueleto em uma área privada.
-2. Localize o logo no projeto original e mantenha o original. Copie apenas a versão necessária para `public/projects/<slug>/`. Use `logoMonochrome` para indicar um arquivo próprio para a faixa e `logoOnDark` quando houver uma versão oficial para fundo escuro. Use `logoBackground: "dark"` se o arquivo original tiver elementos claros que precisem de fundo escuro.
+2. Localize o logo no projeto original e mantenha o original. Copie a versão necessária para `public/projects/<slug>/`. Use `homeLogo` para indicar uma variante oficial ou um recorte próprio para a faixa. Se houver uma versão oficial para fundo escuro, cadastre-a em `logoOnDark`. Use `logoBackground: "dark"` quando a marca precisar de um fundo escuro para manter a leitura.
 3. Cadastre a descrição e as funcionalidades verificadas. Configure os caminhos e os textos alternativos das duas capturas. Depois da aprovação, marque `approved` e deixe `active` desligado até terminar as capturas e a revisão.
 4. Capture com Playwright ou use `--from` para apontar para a versão local. `--ready` espera um elemento específico, `--dismiss` fecha um banner ou pop-up previamente inspecionado e `--mobile-focus` traz um elemento relevante para dentro da tela mobile. O script salva WebP em 1920 × 1080 e 390 × 844.
 5. Inspecione as duas imagens, confirme a versão publicada, ligue os sinalizadores de exibição e rode a validação. Confira as duas rotas, os filtros, os links e a ausência de informações privadas antes de uma eventual publicação.

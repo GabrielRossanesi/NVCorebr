@@ -92,7 +92,8 @@
     "showOnHomepage": true,
     "showOnPortfolio": true,
     "lastCaptureAt": "2026-12-08",
-    "logoBackground": "dark"
+    "logoBackground": "dark",
+    "homeLogo": "/projects/claudiacarlini/logo-home.webp"
   },
   {
     "slug": "jsvenezianas",
@@ -335,7 +336,8 @@
     "approved": true,
     "showOnHomepage": true,
     "showOnPortfolio": true,
-    "lastCaptureAt": "2026-12-08"
+    "lastCaptureAt": "2026-12-08",
+    "homeLogo": "/projects/trajanoeferroadvogados/logo-home.svg"
   },
   {
     "slug": "diproposito",
@@ -363,7 +365,8 @@
     "showOnHomepage": true,
     "showOnPortfolio": true,
     "lastCaptureAt": "2026-12-08",
-    "logoBackground": "dark"
+    "logoBackground": "dark",
+    "homeLogo": "/projects/diproposito/logo-home.webp"
   },
   {
     "slug": "nv-core",

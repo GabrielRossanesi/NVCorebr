@@ -20,7 +20,7 @@ export type PortfolioProject = {
   href?: string;
   productionUrl?: string;
   logo: string;
-  logoMonochrome?: string;
+  homeLogo?: string;
   logoOnDark?: string;
   logoBackground?: "dark";
   screenshots?: { desktop: ProjectImage; mobile: ProjectImage };

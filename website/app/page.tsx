@@ -68,6 +68,7 @@ export default function Home() {
               </article>
             ))}
           </div>
+          <HomePortfolio />
         </section>
       </div>
       <div className="surface-navy">
@@ -83,7 +84,6 @@ export default function Home() {
           <Capabilities overview />
         </section>
       </div>
-      <HomePortfolio />
       <section className="section wrap home-products">
         <div className="section-heading">
           <h2>Nossos produtos</h2>

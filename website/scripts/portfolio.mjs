@@ -109,7 +109,7 @@ async function validate() {
       );
     for (const logo of [
       project.logo,
-      project.logoMonochrome,
+      project.homeLogo,
       project.logoOnDark,
     ].filter(Boolean)) {
       await readFile(publicAsset(logo));
