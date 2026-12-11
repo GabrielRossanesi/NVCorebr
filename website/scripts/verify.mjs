@@ -10,6 +10,12 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import ts from "typescript";
+import {
+  driverMessageSchema,
+  grantsSchema,
+  invocationSchema,
+  sessionOptionsSchema,
+} from "./connector-preview/protocol.mjs";
 
 const temp = resolve(".tooling/verify");
 mkdirSync(temp, { recursive: true });
@@ -55,6 +61,70 @@ assert.ok(!contactSchema.safeParse({ ...base, message: "" }).success);
 assert.ok(
   !contactSchema.safeParse({ ...base, intent: "product", product: "" }).success,
 );
+assert.deepEqual(
+  contactSchema.parse({
+    intent: "software",
+    name: "  Teste QA  ",
+    message: `  ${base.message}  `,
+  }),
+  base,
+);
+const contactIssues = [
+  [{ ...base, name: undefined }, "name"],
+  [{ ...base, email: null }, "email"],
+  [{ ...base, message: [base.message] }, "message"],
+  [{ ...base, context: "x".repeat(501) }, "context"],
+  [{ ...base, intent: "product", product: "unknown" }, "product"],
+  [{ ...base, unexpected: true }, ""],
+];
+for (const [input, field] of contactIssues) {
+  const parsed = contactSchema.safeParse(input);
+  assert.equal(parsed.success, false);
+  assert.ok(parsed.error.issues.every(({ path }) => path.join(".") === field));
+}
+const missingProduct = contactSchema.safeParse({ ...base, intent: "product" });
+assert.equal(missingProduct.success, false);
+assert.equal(
+  missingProduct.error.issues[0].message,
+  "Escolha o produto que deseja conhecer.",
+);
+
+const grant = { connectorId: "mock", actionName: "read", readOnly: true };
+const invocation = {
+  connectorId: grant.connectorId,
+  actionName: grant.actionName,
+  arguments: { filter: { values: ["synthetic", null] } },
+};
+assert.deepEqual(invocationSchema.parse(invocation), invocation);
+assert.equal(
+  invocationSchema.safeParse({ ...invocation, arguments: [] }).success,
+  false,
+);
+assert.equal(
+  invocationSchema.safeParse({ ...invocation, account: "unexpected" }).success,
+  false,
+);
+assert.deepEqual(grantsSchema.parse([grant]), [grant]);
+assert.equal(
+  grantsSchema.safeParse([{ ...grant, readOnly: false }]).success,
+  false,
+);
+assert.deepEqual(sessionOptionsSchema.parse({}), {
+  timeoutMs: 120000,
+  maxConcurrent: 64,
+});
+assert.equal(sessionOptionsSchema.safeParse({ maxCalls: 1.5 }).success, false);
+const driverResult = {
+  jsonrpc: "2.0",
+  id: "11111111-2222-3333-4444-555555555555",
+  result: { content: [{ type: "text", text: "Synthetic result" }] },
+};
+assert.deepEqual(driverMessageSchema.parse(driverResult), driverResult);
+assert.equal(
+  driverMessageSchema.safeParse({ ...driverResult, result: [] }).success,
+  false,
+);
+
 const message = formatContactMessage(base);
 const link = new URL(whatsappUrl(message));
 assert.equal(link.origin, "https://wa.me");
@@ -216,13 +286,14 @@ const sizes = readdirSync(chunks)
 const report = {
   date: new Date().toISOString().slice(0, 10),
   routes,
-  contactAssertions: 13,
+  contactCases: 15 + contactIssues.length,
+  connectorSchemaCases: 9,
   metadataTests: 5,
   contrast: ratios,
   largestChunks: sizes.slice(0, 8),
 };
 writeFileSync(resolve(temp, "automated.json"), JSON.stringify(report, null, 2));
 console.log(
-  "PASS: WhatsApp message formatting and validation; 8 public routes and legacy redirect; metadata, robots, sitemap, 404; contrast.",
+  "PASS: contact and connector schemas; WhatsApp formatting; 8 public routes and legacy redirect; metadata, robots, sitemap, 404; contrast.",
 );
 console.log(JSON.stringify(report.largestChunks, null, 2));

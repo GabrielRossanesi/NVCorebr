@@ -6,11 +6,12 @@ const name = z
   .max(256)
   .regex(/^[^\s/\x00-\x1f\x7f]+$/u);
 const fields = { connectorId: name, actionName: name };
+const openRecord = z.record(z.string(), z.unknown());
 
 // Reject extra invocation fields: account selection and native tool names belong
 // to the owning agent, not to the generated Site's request envelope.
 export const invocationSchema = z
-  .object({ ...fields, arguments: z.record(z.unknown()) })
+  .object({ ...fields, arguments: openRecord })
   .strict();
 export const grantSchema = z
   .object({ ...fields, readOnly: z.literal(true) })
@@ -27,9 +28,9 @@ const duration = z
 export const sessionOptionsSchema = z
   .object({
     timeoutMs: duration.default(120000),
-    maxConcurrent: z.number().int().positive().safe().default(64),
+    maxConcurrent: z.int().positive().default(64),
     lifetimeMs: duration.optional(),
-    maxCalls: z.number().int().positive().safe().optional(),
+    maxCalls: z.int().positive().optional(),
   })
   .strict();
 
@@ -40,14 +41,14 @@ export const driverMessageSchema = z.union([
   z
     .object({
       jsonrpc: z.literal("2.0"),
-      id: z.string().uuid(),
-      result: z.record(z.unknown()),
+      id: z.guid(),
+      result: openRecord,
     })
     .strict(),
   z
     .object({
       jsonrpc: z.literal("2.0"),
-      id: z.string().uuid(),
+      id: z.guid(),
       error: z
         .object({
           code: z.number().int(),
